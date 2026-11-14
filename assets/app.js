@@ -38,6 +38,17 @@
       header.querySelectorAll('.nav-link').forEach(a => a.addEventListener('click', () => setMenu(false)));
     }
 
+    // Hover previews: videos that play only while their entry is hovered or focused
+    document.querySelectorAll('video[data-hover-play]').forEach(video => {
+      const host = video.closest('li') || video.parentElement;
+      const play = () => { video.play().catch(() => {}); };
+      const pause = () => { video.pause(); };
+      host.addEventListener('mouseenter', play);
+      host.addEventListener('mouseleave', pause);
+      host.addEventListener('focusin', play);
+      host.addEventListener('focusout', pause);
+    });
+
     // Copy-to-clipboard buttons
     document.querySelectorAll('[data-copy]').forEach(btn => {
       btn.addEventListener('click', async () => {

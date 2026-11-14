@@ -8,10 +8,14 @@
   if (!canvas || !canvas.getContext) return;
   const ctx = canvas.getContext('2d');
   const caption = document.getElementById('hero-caption');
+  const hint = document.getElementById('hero-hint');
+  const statsEl = document.getElementById('hero-stats');
   const root = document.documentElement;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   let W = 0, H = 0, dpr = 1;
+  let CX = 0, CY = 0, S = 0; // figure center and size inside the (possibly full-bleed) canvas
+  let FW = 0, wide = false;    // free width between the text columns on the homepage stage
   let colors = {};
   let scene = null;
   let running = false, visible = true, last = 0, raf = 0, clock = 0;
@@ -66,6 +70,7 @@
     const GM = 6;           // gravity for launched moons (planet radii³/s²)
     const MAX_MOONS = 8, TRAIL = 90;
     let R = 0, spin = 0;
+    const tally = { impacts: 0, escaped: 0 };
 
     const moons = [];       // launched bodies: { x, y, vx, vy, trail[], color, fade }
     const bursts = [];      // impact effects: { x, y, t, debris[] } in screen space
@@ -76,17 +81,17 @@
     const toScreen = (x, y) => {
       const px = x * R, py = y * view.k * R;
       const c = Math.cos(view.tilt), s = Math.sin(view.tilt);
-      return [W / 2 + px * c - py * s, H / 2 + px * s + py * c];
+      return [CX + px * c - py * s, CY + px * s + py * c];
     };
     const toPlane = (sx, sy) => {
-      const dx = sx - W / 2, dy = sy - H / 2;
+      const dx = sx - CX, dy = sy - CY;
       const c = Math.cos(view.tilt), s = Math.sin(view.tilt);
       return [(dx * c + dy * s) / R, (-dx * s + dy * c) / (view.k * R)];
     };
     // Hidden if behind the planet (far side of the ring plane, inside the disc)
     const hidden = (x, y) => {
       if (y >= 0) return false;
-      const [sx, sy] = toScreen(x, y), dx = sx - W / 2, dy = sy - H / 2;
+      const [sx, sy] = toScreen(x, y), dx = sx - CX, dy = sy - CY;
       return dx * dx + dy * dy < R * R;
     };
 
@@ -157,7 +162,7 @@
     // ---- drawing
     function ringArc(r, front, alpha, width, dash) {
       ctx.save();
-      ctx.translate(W / 2, H / 2); ctx.rotate(view.tilt);
+      ctx.translate(CX, CY); ctx.rotate(view.tilt);
       ctx.beginPath();
       ctx.ellipse(0, 0, r * R, r * R * view.k, 0, front ? 0 : Math.PI, front ? Math.PI : Math.PI * 2);
       ctx.globalAlpha = alpha; ctx.strokeStyle = colors.a2; ctx.lineWidth = width;
@@ -178,7 +183,7 @@
       ctx.globalAlpha = 1;
     }
     function drawPlanet() {
-      const cx = W / 2, cy = H / 2;
+      const cx = CX, cy = CY;
       ctx.save();
       ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2);
       ctx.fillStyle = colors.fill; ctx.fill();
@@ -223,7 +228,7 @@
     }
     // 1 well inside the canvas, easing to 0 at its edges, so bodies fade out instead of being clipped
     function edgeFade(sx, sy) {
-      const m = Math.min(W, H) * 0.16;
+      const m = S * 0.22;
       const d = Math.min(sx, sy, W - sx, H - sy);
       return smooth(0, m, d);
     }
@@ -310,10 +315,16 @@
 
     return {
       label: 'Line drawing of a rotating ringed planet. Drag to launch a moon into orbit, click to drop one, hover to perturb the ring.',
-      caption: 'ω ∝ r<sup>−3/2</sup> · drag to launch a moon',
+      caption: 'ω ∝ r<sup>−3/2</sup>',
+      hint: 'drag to launch a moon · click to drop one',
+      stats() {
+        const bound = moons.filter(m => !m.escaping).length;
+        return `moons ${bound} · impacts ${tally.impacts} · escaped ${tally.escaped}`;
+      },
       cursor: 'grab',
       touch: 'none',
-      layout() { R = Math.min(W, H) * 0.168; },
+      span: 0.8,
+      layout() { R = S * 0.168; },
       update(dt) {
         lastDt = dt;
         spin += SPIN * dt;
@@ -327,8 +338,8 @@
           const m = moons[i];
           const res = m.escaping ? (m.x += m.vx * dt, m.y += m.vy * dt, null) : integrate(m, dt);
           m.trail.push([m.x, m.y]); if (m.trail.length > TRAIL) m.trail.shift();
-          if (res === 'impact') { impact(m); moons.splice(i, 1); continue; }
-          if (res === 'escape') m.escaping = true;
+          if (res === 'impact') { impact(m); tally.impacts++; moons.splice(i, 1); continue; }
+          if (res === 'escape') { m.escaping = true; tally.escaped++; }
           if (m.escaping && (m.fade -= dt * 0.8) <= 0) moons.splice(i, 1);
         }
         perturb(dt);
@@ -410,6 +421,7 @@
     const geo = { cx: 0, back: 0, front: 0, half: 0, zH: 0 };
     const probe = { u: 0.5, v: 0.5, h: 0, target: 0, inside: false };
     let collapse = null; // { u, v, t0 }
+    const expect = { x: 0.5, y: 0.5, n: 0 }; // live ⟨x⟩, ⟨y⟩ and measurement count
     const zs = new Float32Array(COLS);
 
     // Rows get closer together toward the back (cheap perspective)
@@ -468,11 +480,16 @@
 
     function draw(t) {
       const rho = density(t);
+      let sz = 0, sx = 0, sy = 0;
       for (let j = 0; j < ROWS; j++) {
         const v = V[j];
         const depth = v; // 0 = back, 1 = front
         let peak = 0;
-        for (let i = 0; i < COLS; i++) { zs[i] = rho(i, j); if (zs[i] > peak) peak = zs[i]; }
+        for (let i = 0; i < COLS; i++) {
+          const z = (zs[i] = rho(i, j));
+          if (z > peak) peak = z;
+          sz += z; sx += z * U[i]; sy += z * (1 - v);
+        }
 
         const base = rowY(v);
         ctx.beginPath();
@@ -502,6 +519,7 @@
         ctx.stroke();
       }
       ctx.globalAlpha = 1;
+      if (sz > 0) { expect.x = sx / sz; expect.y = sy / sz; }
 
       // Probe marker on the floor of the box
       if (probe.h > 0.05) {
@@ -534,10 +552,16 @@
 
     return {
       label: 'Animated probability density of a quantum particle in a box. Hovering forms a wave packet under the pointer; clicking measures the particle and collapses the wavefunction.',
-      caption: '|ψ(x,y,t)|² · hover to probe · click to measure',
+      caption: '|ψ(x,y,t)|²',
+      hint: 'hover to probe · click to measure',
+      stats() {
+        const f = n => n.toFixed(2);
+        return `⟨x⟩ ${f(expect.x)} · ⟨y⟩ ${f(expect.y)} · measurements ${expect.n}`;
+      },
       cursor: 'crosshair',
+      span: 1.0,
       layout() {
-        geo.cx = W / 2; geo.back = H * 0.34; geo.front = H * 0.84; geo.half = W * 0.47; geo.zH = H * 0.25;
+        geo.cx = CX; geo.back = CY - S * 0.16; geo.front = CY + S * 0.34; geo.half = S * 0.47; geo.zH = S * 0.25;
       },
       update(dt) {
         probe.h += (probe.target - probe.h) * Math.min(1, dt * 5);
@@ -554,6 +578,7 @@
         const p = locate(e);
         if (!p.inside) return;
         collapse = { u: p.u, v: p.v, t0: clock };
+        expect.n++;
         probe.h = 0;
       },
     };
@@ -568,22 +593,42 @@
     canvas.style.cursor = scene.cursor;
     canvas.style.touchAction = scene.touch || '';
     if (caption) caption.innerHTML = scene.caption;
+    if (hint) hint.textContent = scene.hint;
+    if (statsEl) statsEl.textContent = scene.stats();
+    fit();
     scene.layout();
     if (!running) frame(0);
+  }
+
+  // Size the figure so the scene's widest part (span × S) fits the free width
+  function fit() {
+    S = wide ? Math.min(FW / (scene ? scene.span : 1), H * 0.84) : Math.min(W, H);
   }
 
   function resize() {
     const rect = canvas.getBoundingClientRect();
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     W = rect.width; H = rect.height;
+    // Wide (full-bleed) canvas: center the figure in the free space between the
+    // Contents and Abstract columns, slightly above the middle
+    wide = W / H > 1.15;
+    CX = W / 2; CY = wide ? H * 0.43 : H / 2; FW = W * 0.42;
+    const left = document.querySelector('.toc'), right = document.querySelector('.abstract');
+    if (wide && left && right) {
+      const a = left.getBoundingClientRect().right - rect.left;
+      const b = right.getBoundingClientRect().left - rect.left;
+      if (b - a > 120) { CX = (a + b) / 2; FW = b - a - 24; }
+    }
+    fit();
     canvas.width = Math.round(W * dpr);
     canvas.height = Math.round(H * dpr);
     scene && scene.layout();
     if (!running) frame(0);
   }
 
-  let reported = false;
+  let reported = false, statsAt = 0;
   function frame(dt) {
+    if (statsEl && clock - statsAt > 0.25) { statsAt = clock; statsEl.textContent = scene.stats(); }
     if (!colorsReady) readColors(); // keep retrying until the stylesheet has applied
     if (dt) { clock += dt; scene.update(dt); }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -635,7 +680,7 @@
   new MutationObserver(pickScene).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
 
   // Once every stylesheet has loaded, pick up the real theme colors
-  window.addEventListener('load', () => { readColors(); if (!running) frame(0); });
+  window.addEventListener('load', () => { readColors(); resize(); }); // fonts/layout settled: re-measure
 
   pickScene();
   resize();
