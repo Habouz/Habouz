@@ -1,202 +1,243 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="galactic">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Hassan El Bouz — CV</title>
-  <script>
-    (function() {
-      const saved = localStorage.getItem('theme');
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      document.documentElement.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
-    })();
-  </script>
-  <link rel="stylesheet" href="assets/main.css">
-  <link rel="stylesheet" href="assets/header.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CV · Hassan El Bouz</title>
+  <meta name="description" content="Curriculum vitae of Hassan El Bouz, Quantum Engineering student at ETH Zurich.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>(function(){var d=document.documentElement,t;d.classList.add('js');try{t=localStorage.getItem('theme')}catch(e){}d.setAttribute('data-theme',t==='quantum'?'quantum':'galactic')})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/app.js" defer></script>
 </head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
 
-<body class="page-cv">
-  <header class="site-header" role="banner">
-    <nav class="nav">
-      <span class="brand">Hassan&nbsp;Bouz</span>
-      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
-        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
-      </button>
-      <ul class="nav-list" role="menubar">
-        <li><a class="nav-link" href="index.html">Home</a></li>
-        <li><a class="nav-link" href="projects.html">Projects</a></li>
-        <li><a class="nav-link active" href="cv.html">CV</a></li>
-        <li><a class="nav-link" href="publications.html">Publications</a></li>
-        <li><span class="nav-link disabled">Talks</span></li>
-        <li class="nav-dropdown">
-          <button class="nav-link nav-dropbtn">Contact</button>
-          <ul class="nav-dropmenu">
-            <li><a href="mailto:helbouz@ethz.ch"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h16a2 2 0 0 0 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>Email</a></li>
-            <li><a href="https://github.com/Habouz" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.24c0 4.5 2.87 8.32 6.84 9.67.5.09.66-.22.66-.48v-1.68c-2.78.61-3.37-1.37-3.37-1.37-.45-1.17-1.1-1.49-1.1-1.49-.9-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.7 0 0 .84-.27 2.75 1.05a9.38 9.38 0 0 1 5 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.44.1 2.7.64.72 1.03 1.63 1.03 2.75 0 3.95-2.34 4.82-4.57 5.08.36.31.68.92.68 1.86v2.76c0 .26.16.57.67.48A10.25 10.25 0 0 0 22 12.24C22 6.58 17.52 2 12 2Z"/></svg>GitHub</a></li>
-            <li><a href="https://linkedin.com/in/hassan-el-bouz-444895177/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14M8.34 17.34V10.7H6V17.3h2.34m-1.17-7.6c.79 0 1.43-.64 1.43-1.43S7.96 6.84 7.17 6.84A1.43 1.43 0 0 0 5.74 8.27c0 .79.64 1.43 1.43 1.43m11.09 7.6v-3.73c0-1.99-1.06-2.91-2.47-2.91-1.14 0-1.65.64-1.94 1.1v-.94H12v6.47h2.34v-3.58c0-.19.01-.39.07-.53.15-.39.49-.8 1.06-.8.75 0 1.05.6 1.05 1.47v3.44h2.34z"/></svg>LinkedIn</a></li>
-            <li><a href="https://scholar.google.com/citations?user=LHx0P_kAAAAJ&hl" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2m0 18H6V4h12v16M8 6h8v2H8V6m0 4h8v2H8v-2Z"/></svg>Google Scholar</a></li>
-          </ul>
-        </li>
-        <li class="theme-li">
-          <button id="themeToggle" class="theme-btn" aria-label="Toggle theme">
-            <svg class="ico sun" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M6.76 4.84 5.34 3.42 3.92 4.84l1.42 1.42 1.42-1.42zM1 13h3v-2H1v2zm10-9h2V1h-2v3zm7.66 1.42L17.24 4.84l1.42-1.42 1.42 1.42-1.42 1.42zM20 13h3v-2h-3v2zM12 6a6 6 0 100 12 6 6 0 000-12zm0 16h2v-3h-2v3zM4.84 17.24 3.42 18.66l1.42 1.42 1.42-1.42-1.42-1.42zm14.34 0-1.42 1.42 1.42 1.42 1.42-1.42-1.42-1.42z"/></svg>
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Main">
+      <a class="brand" href="index.html">
+        <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><g transform="rotate(-22 16 16)"><path class="ring" d="M3 16 A13 4.2 0 0 1 29 16" opacity=".5"/><circle cx="16" cy="16" r="7" style="fill:var(--bg)"/><path class="ring" d="M3 16 A13 4.2 0 0 0 29 16"/></g></svg>
+        <span>Hassan El Bouz</span>
+      </a>
+      <div class="nav-right">
+        <ul class="nav-list" id="nav-list">
+          <li><a class="nav-link" href="projects.html">Projects</a></li>
+          <li><a class="nav-link" href="publications.html">Publications</a></li>
+          <li><a class="nav-link" href="cv.html" aria-current="page">CV</a></li>
+          <li><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+        <div class="theme-switch" role="group" aria-label="Color theme">
+          <button type="button" data-theme-set="galactic" aria-pressed="true" title="Galactic theme">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l1.9 6.2 6.1 2.3-6.1 2.3L12 19.5l-1.9-6.2L4 11l6.1-2.3z"/><circle cx="19" cy="4.5" r="1.3"/><circle cx="5" cy="19" r="1"/></svg>
+            <span class="label">Galactic</span>
           </button>
-        </li>
-      </ul>
+          <button type="button" data-theme-set="quantum" aria-pressed="false" title="Quantum theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>
+            <span class="label">Quantum</span>
+          </button>
+        </div>
+        <button class="icon-btn menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-list">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+        </button>
+      </div>
     </nav>
   </header>
 
-  <div class="wrap">
-    <header style="padding:8px 0 8px;">
-      <div class="title page-cv-title">
-        <h1 class="page-title">Hassan El Bouz</h1>
-        <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
-          <div class="tag" style="margin-top: 0; cursor: default;">Quantum Engineering student • ETH Zurich</div>
-          <a class="chip" href="CV.pdf" download>Download PDF</a>
-        </div>
+  <main id="main" class="wrap">
+    <header class="page-head cv-head">
+      <div>
+        <p class="eyebrow">Curriculum vitae</p>
+        <h1>Hassan El Bouz</h1>
+        <p>M.Sc. Quantum Engineering, ETH Zurich · Quantum Information &amp; Fundamental Physics</p>
       </div>
+      <a class="btn btn-primary" href="CV.pdf" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+        Download PDF
+      </a>
     </header>
 
     <div class="cv-grid">
-      <main class="stack">
-        <section class="section card gold-feature">
+      <div class="panel">
+        <section class="cv-section">
+          <h2>Research interests</h2>
+          <p class="cv-lead">
+            Quantum information theory at the interface with quantum field theory and general relativity, including
+            relativistic quantum information and black-hole information. Quantum algorithms and quantum computing,
+            including the classical simulability of quantum circuits, quantum channels, and quantum error correction.
+          </p>
+        </section>
+
+        <section class="cv-section">
           <h2>Education</h2>
-          <h3>M.Sc. Quantum Engineering — ETH Zurich</h3>
-          <div class="meta">2025–2027 • Zurich, Switzerland</div>
-          <ul>
-            <li>Focus: Quantum information, algorithms, and machine learning.</li>
-            <li>Sample courses: Quantum Information Processing, Advanced ML, Information Theory.</li>
-          </ul>
-          <div class="divider"></div>
-          <h3>B.S. Physics &amp; Pure Mathematics — AUB</h3>
-          <div class="meta">2022–2025 • Beirut, Lebanon • GPA 4.22/4.0</div>
-          <ul>
-            <li>Awards: Merit Scholarship; AUB Honor List (all semesters); Muhanna Foundation (Math); Teddy Christidis (Physics); Dr. Mohammad Chatah (Excellence).</li>
-          </ul>
+          <article class="cv-item">
+            <div class="cv-when">2025 – 2027<br>(expected)</div>
+            <div>
+              <h3>M.Sc. Quantum Engineering</h3>
+              <p class="where">ETH Zurich · Zurich, Switzerland</p>
+              <ul>
+                <li>Weighted average <strong>5.84 / 6.00</strong> across 80 graded ECTS.</li>
+                <li>Selected coursework: Quantum Information Theory (6.00), Quantum Information Processing I (6.00),
+                  Algebra &amp; Error-Correcting Codes (6.00), Computational Quantum Physics (6.00), Quantum Mechanics I (5.75),
+                  Advanced Graph Algorithms &amp; Optimization (6.00), Advanced Machine Learning (5.75); ongoing: QFT, Functional Analysis.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="cv-item">
+            <div class="cv-when">2022 – 2025</div>
+            <div>
+              <h3>B.S. Physics &amp; B.S. Mathematics (dual)</h3>
+              <p class="where">American University of Beirut · Beirut, Lebanon</p>
+              <ul>
+                <li>GPA <strong>4.22 / 4.30</strong>. Honor List, all semesters.</li>
+                <li>Selected coursework: General Relativity (A+), Symmetries in Physics (A+), Topology (A+), Modules and Rings (A+),
+                  Computational Physics (A), QM II (A+), Galois Theory (A+).</li>
+              </ul>
+            </div>
+          </article>
         </section>
 
-        <section class="section card">
+        <section class="cv-section">
           <h2>Publications</h2>
-          <h3>On the local behavior of chains on strongly pseudoconvex hypersurfaces in C<sup>3</sup></h3>
-          <div class="meta">
-            N. Bakaev, S. Ban, <u>H. El Bouz</u>, G. Della Sala, A. Hussein, J. Moussa • Proc. AMS (2025) —
-            <a href="https://www.ams.org/journals/proc/2025-153-07/S0002-9939-2025-17225-2/" target="_blank" rel="noopener">Publisher</a>
-          </div>
+          <article class="cv-item">
+            <div class="cv-when">2026<br>in preparation</div>
+            <div>
+              <h3>Quantum Circuit Energy Born Machines</h3>
+              <p class="where"><u>H. El Bouz</u>, M. Grossi, C. Tüysüz</p>
+            </div>
+          </article>
+          <article class="cv-item">
+            <div class="cv-when">2026</div>
+            <div>
+              <h3>Derivation, analysis and simulation of a spatio-temporal epidemiology model with memory</h3>
+              <p class="where"><u>H. El Bouz</u>, K. Faraj, A. Khairallah, F. Mroue · <i>Computational Mathematics and Modeling</i> ·
+                <a href="https://link.springer.com/article/10.1007/s10598-026-09725-4" target="_blank" rel="noopener">Publisher</a></p>
+            </div>
+          </article>
+          <article class="cv-item">
+            <div class="cv-when">2025</div>
+            <div>
+              <h3>On the local behavior of chains on strongly pseudoconvex hypersurfaces in C<sup>3</sup></h3>
+              <p class="where">N. Bakaev, S. Ban, <u>H. El Bouz</u>, G. Della Sala, A. Hussein, J. Moussa · <i>Proceedings of the American Mathematical Society</i> 153(7) ·
+                <a href="https://www.ams.org/journals/proc/2025-153-07/S0002-9939-2025-17225-2/" target="_blank" rel="noopener">Publisher</a></p>
+            </div>
+          </article>
         </section>
 
-        <section class="section card">
-          <h2>Research Experience</h2>
-          <div class="stack">
+        <section class="cv-section">
+          <h2>Research experience</h2>
+          <article class="cv-item">
+            <div class="cv-when">2026 – 2027<br>(ongoing)</div>
             <div>
-              <h3>Chains on Strongly Pseudoconvex Hypersurfaces</h3>
-              <div class="meta">AUB • Supervisor: Prof. Giuseppe Della Sala • Jun 2023 – Jun 2024</div>
+              <h3>QuanTech Workshop: Peaked Circuit Sampling</h3>
+              <p class="where">ETH Zurich · Four-person team project on verifiable, hardware-aware quantum-advantage benchmarks</p>
               <ul>
-                <li>Classified strongly pseudoconvex hypersurfaces up to biholomorphism using Fefferman’s metric; analyzed null geodesics.</li>
-                <li>Studied chains (images of stationary discs) and derived Chern–Moser normal form conditions for sphere equivalence.</li>
-                <li>Published in <i>Proceedings of the American Mathematical Society</i>, Vol. 153, No. 7 (2025).</li>
+                <li>Designing peaked-circuit families under realistic gate-set, connectivity and noise constraints; stress-testing them
+                  against classical spoofing attacks (light-cone methods, greedy peak search, PEPS tensor-network contraction).</li>
               </ul>
             </div>
-            <div class="divider"></div>
+          </article>
+          <article class="cv-item">
+            <div class="cv-when">Feb 2026 –<br>Aug 2026</div>
             <div>
-              <h3>Spatio-Temporal Epidemiology with Memory</h3>
-              <div class="meta">AUB • Supervisor: Prof. Fatima Mroueh • Jun 2024 – Present</div>
+              <h3>Research Student / Research Intern</h3>
+              <p class="where">CERN Quantum Technology Initiative · Supervisor: Dr. Michele Grossi · ETH Master’s Semester Project (12 ECTS), graded 6.00 / 6.00</p>
               <ul>
-                <li>Formulated a stochastic integro–differential epidemic model grounded in dynamical systems.</li>
-                <li>Proved existence/uniqueness via functional analysis; implemented numerical solvers (Runge–Kutta + custom schemes).</li>
-                <li>Submitted for publication.</li>
+                <li>Developed a novel training algorithm that associates an energy to a circuit: minimizing the energy yields the trained circuit.</li>
+                <li>Derived a novel optimization engine that gives the training loss in closed analytic form, reducing the cost from O(2<sup>n</sup>) to O(n<sup>k+1</sup>) for k-body Ising couplings, with qubit-independent overhead.</li>
+                <li>Implemented the method as a reusable Python library (preprocessing, training, sampling) over multiple simulator backends and IBM Quantum hardware.</li>
+                <li>Used it to scale generative training to 100 qubits, a regime closed to state-vector methods, sampling legible handwritten digits at 6 ms per sample.</li>
               </ul>
             </div>
-            <div class="divider"></div>
-            <div>
-              <h3>Path-Integral Entropy Loss for Sparse Autoencoders</h3>
-              <div class="meta">AUB • Supervisor: Dr. Sara Najem • May 2025 – Present</div>
-              <ul>
-                <li>Created a dynamic neural network that changes its structure adapting to the problem's context.</li>
-                <li>Entropy-based loss inspired by path integrals to promote sparsity and neuron pruning in autoencoders.</li>
-                <li>Implemented and tested in PyTorch; evaluating stability–accuracy trade-offs and pruning thresholds.</li>
-              </ul>
-            </div>
-            <div class="divider"></div>
+          </article>
+          <article class="cv-item">
+            <div class="cv-when">Nov 2024 –<br>Jul 2025</div>
             <div>
               <h3>Distributed Quantum Systems</h3>
-              <div class="meta">AUB • Supervisor: Prof. Mahdi Chehimi • Nov 2024 – Jul 2025</div>
+              <p class="where">AUB, Electrical &amp; Computer Engineering</p>
               <ul>
-                <li>Analyzed conditions under which two-qubit gates can be teleported.</li>
-                <li>Evaluated efficiency and cost of gate cuts for arbitrary gates.</li>
+                <li>Proved sufficient conditions for deterministic two-qubit gate teleportation between separated processors; evaluated
+                  gate cutting and circuit knitting for partitioning circuits across multiple QPUs.</li>
               </ul>
             </div>
-          </div>
+          </article>
         </section>
 
-        <section class="section card">
-          <h2>Selected Projects</h2>
-          <h3>Dynamic Structure Autoencoder (Capstone)</h3>
-          <div class="meta">Python • PyTorch • Autoencoders — <a href="projects.html">details</a></div>
-          <ul><li>Model adapts hidden/latent size during training; entropy-inspired sparsity yields efficient representations.</li></ul>
-
-          <div class="divider"></div>
-
-          <h3>Graph-Coloring via Markov Chains</h3>
-          <div class="meta">Python • MCMC • Complexity — <a href="projects.html">details</a></div>
-          <ul><li>Polynomial-time estimator for k-colorings on sparse graphs using Markov Chains and Monte-Carlo sampling.</li></ul>
+        <section class="cv-section">
+          <h2>Teaching</h2>
+          <article class="cv-item">
+            <div class="cv-when">Sep 2026 –<br>present</div>
+            <div>
+              <h3>Teaching Assistant, Machine Learning &amp; AI</h3>
+              <p class="where">MAS, ETH Zurich</p>
+              <ul>
+                <li>Design projects that teach MAS students, mostly business owners and senior managers, to integrate AI agents into their business workflows.</li>
+              </ul>
+            </div>
+          </article>
         </section>
-      </main>
+      </div>
 
-      <aside class="stack">
-        <section class="section card">
+      <aside class="cv-aside panel">
+        <section class="side-block">
           <h2>Contact</h2>
-          <div>Email: <a href="mailto:helbouz@ethz.ch">helbouz@ethz.ch</a></div>
-          <div>Phone: +41 79 475 11 76 • +961 76 721 355</div>
-          <div>GitHub: <a href="https://github.com/Habouz" target="_blank" rel="noopener">github.com/Habouz</a></div>
-          <div>LinkedIn: <a href="https://linkedin.com/in/hassan-el-bouz-444895177/" target="_blank" rel="noopener">LinkedIn Profile</a></div>
+          <dl>
+            <dt>Email</dt><dd><a href="mailto:helbouz@ethz.ch">helbouz@ethz.ch</a></dd>
+            <dt>Phone</dt><dd>+41 79 475 11 76</dd>
+            <dt>GitHub</dt><dd><a href="https://github.com/Habouz" target="_blank" rel="noopener">github.com/Habouz</a></dd>
+            <dt>LinkedIn</dt><dd><a href="https://linkedin.com/in/hassan-el-bouz-444895177/" target="_blank" rel="noopener">Hassan El Bouz</a></dd>
+          </dl>
         </section>
 
-        <section class="section card">
-          <h2>Skills</h2>
-          <div class="pills">
-            <span class="pill">Python</span><span class="pill">C++</span><span class="pill">Java</span>
-            <span class="pill">MATLAB</span><span class="pill">JavaScript</span><span class="pill">LaTeX</span>
-            <span class="pill">PyTorch</span><span class="pill">NumPy</span><span class="pill">Git • Linux</span>
-            <span class="pill">Qiskit</span><span class="pill">Silq</span><span class="pill">Quantum Info</span>
-            <span class="pill">Numerical Opt.</span><span class="pill">Algorithms</span><span class="pill">Math Physics</span>
-          </div>
+        <section class="side-block">
+          <h2>Technical skills</h2>
+          <h3>Quantum &amp; ML</h3>
+          <ul class="tags"><li class="tag">Qiskit</li><li class="tag">IBM Quantum hardware</li><li class="tag">PyTorch</li><li class="tag">scikit-learn</li><li class="tag">Variational optimization</li><li class="tag">Benchmarking</li></ul>
+          <h3>Computing</h3>
+          <ul class="tags"><li class="tag">Python</li><li class="tag">C++</li><li class="tag">MATLAB</li><li class="tag">Java</li><li class="tag">LaTeX</li><li class="tag">Git</li><li class="tag">Linux</li><li class="tag">SLURM / HPC</li><li class="tag">Reproducible pipelines</li></ul>
         </section>
 
-        <section class="section card">
-          <h2>Coursework</h2>
-          <ul>
-            <li>Computational Physics &amp; Machine Learning</li>
-            <li>Advanced Quantum Mechanics</li>
-            <li>Applied Probability Models — Markov Chains</li>
-            <li>Linear Algebra II; Modules &amp; Rings</li>
-            <li>Topology</li>
-            <li>Symmetries in Physics</li>
-            <li>General Relativity</li>
-            <li>Modules and Rings</li>
-          </ul>
+        <section class="side-block">
+          <h2>Languages</h2>
+          <dl>
+            <dt>Arabic</dt><dd>Native</dd>
+            <dt>English</dt><dd>Fluent</dd>
+            <dt>German</dt><dd>Advanced</dd>
+            <dt>French</dt><dd>Intermediate</dd>
+          </dl>
         </section>
 
-        <section class="section card">
-          <h2>Seminars &amp; Teaching</h2>
-          <h3>Seminars</h3>
+        <section class="side-block">
+          <h2>Awards &amp; honors</h2>
+          <h3>American University of Beirut</h3>
           <ul>
-            <li>Jordan Canonical Forms: Derivation and Applications</li>
-            <li>Chains on Pseudoconvex Hypersurfaces and research presentation</li>
-            <li>Spatio-temporal Epidemic Models and research presentation</li>
-          </ul>
-          <div class="divider"></div>
-          <h3>Teaching</h3>
-          <ul>
-            <li>Held recitation sessions for Calculus III, Linear Algebra, Differential Equations</li>
-            <li>Official Tutor at the Math Tutoring Center, AUB</li>
+            <li>Muhanna Foundation Award in Mathematics</li>
+            <li>Teddy Christidis Award in Physics</li>
+            <li>Dr. Mohammad Chatah Excellence Award</li>
+            <li>Merit Scholarship (Early Admission)</li>
           </ul>
         </section>
       </aside>
     </div>
+  </main>
 
-    <footer>© <span id="y"></span> Hassan El Bouz — <a href="mailto:helbouz@ethz.ch">helbouz@ethz.ch</a></footer>
-  </div>
-
-  <script src="assets/app.js" defer></script>
+  <footer class="site-footer" id="contact">
+    <div class="wrap">
+      <div class="contact-cta">
+        <p class="eyebrow">Get in touch</p>
+        <a class="contact-mail grad" href="mailto:helbouz@ethz.ch">helbouz@ethz.ch</a>
+      </div>
+      <div class="footer-inner">
+        <p>© <span data-year>2026</span> Hassan El Bouz · Zürich</p>
+        <ul class="footer-links">
+          <li><a href="https://github.com/Habouz" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://scholar.google.com/citations?user=LHx0P_kAAAAJ" target="_blank" rel="noopener">Google Scholar</a></li>
+          <li><a href="https://linkedin.com/in/hassan-el-bouz-444895177/" target="_blank" rel="noopener">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

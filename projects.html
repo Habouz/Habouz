@@ -1,150 +1,162 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="galactic">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Hassan El Bouz — Projects</title>
-  <script>
-    (function() {
-      const saved = localStorage.getItem('theme');
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      document.documentElement.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
-    })();
-  </script>
-  <link rel="stylesheet" href="assets/main.css">
-  <link rel="stylesheet" href="assets/header.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects · Hassan El Bouz</title>
+  <meta name="description" content="Projects by Hassan El Bouz in quantum computing, mathematics and machine learning.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>(function(){var d=document.documentElement,t;d.classList.add('js');try{t=localStorage.getItem('theme')}catch(e){}d.setAttribute('data-theme',t==='quantum'?'quantum':'galactic')})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/app.js" defer></script>
 </head>
 <body>
-  <header class="site-header" role="banner">
-    <nav class="nav">
-      <span class="brand">Hassan&nbsp;Bouz</span>
-      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
-        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
-      </button>
-      <ul class="nav-list" role="menubar">
-        <li><a class="nav-link" href="index.html">Home</a></li>
-        <li><a class="nav-link active" href="projects.html">Projects</a></li>
-        <li><a class="nav-link" href="cv.html">CV</a></li>
-        <li><a class="nav-link" href="publications.html">Publications</a></li>
-        <li><span class="nav-link disabled">Talks</span></li>
-        <li class="nav-dropdown">
-          <button class="nav-link nav-dropbtn">Contact</button>
-          <ul class="nav-dropmenu">
-            <li><a href="mailto:helbouz@ethz.ch"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h16a2 2 0 0 0 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>Email</a></li>
-            <li><a href="https://github.com/Habouz" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.24c0 4.5 2.87 8.32 6.84 9.67.5.09.66-.22.66-.48v-1.68c-2.78.61-3.37-1.37-3.37-1.37-.45-1.17-1.1-1.49-1.1-1.49-.9-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.7 0 0 .84-.27 2.75 1.05a9.38 9.38 0 0 1 5 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.44.1 2.7.64.72 1.03 1.63 1.03 2.75 0 3.95-2.34 4.82-4.57 5.08.36.31.68.92.68 1.86v2.76c0 .26.16.57.67.48A10.25 10.25 0 0 0 22 12.24C22 6.58 17.52 2 12 2Z"/></svg>GitHub</a></li>
-            <li><a href="https://linkedin.com/in/hassan-el-bouz-444895177/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14M8.34 17.34V10.7H6V17.3h2.34m-1.17-7.6c.79 0 1.43-.64 1.43-1.43S7.96 6.84 7.17 6.84A1.43 1.43 0 0 0 5.74 8.27c0 .79.64 1.43 1.43 1.43m11.09 7.6v-3.73c0-1.99-1.06-2.91-2.47-2.91-1.14 0-1.65.64-1.94 1.1v-.94H12v6.47h2.34v-3.58c0-.19.01-.39.07-.53.15-.39.49-.8 1.06-.8.75 0 1.05.6 1.05 1.47v3.44h2.34z"/></svg>LinkedIn</a></li>
-            <li><a href="https://scholar.google.com/citations?user=LHx0P_kAAAAJ&hl" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2m0 18H6V4h12v16M8 6h8v2H8V6m0 4h8v2H8v-2Z"/></svg>Google Scholar</a></li>
-          </ul>
-        </li>
-        <li class="theme-li">
-          <button id="themeToggle" class="theme-btn" aria-label="Toggle theme">
-            <svg class="ico sun" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M6.76 4.84 5.34 3.42 3.92 4.84l1.42 1.42 1.42-1.42zM1 13h3v-2H1v2zm10-9h2V1h-2v3zm7.66 1.42L17.24 4.84l1.42-1.42 1.42 1.42-1.42 1.42zM20 13h3v-2h-3v2zM12 6a6 6 0 100 12 6 6 0 000-12zm0 16h2v-3h-2v3zM4.84 17.24 3.42 18.66l1.42 1.42 1.42-1.42-1.42-1.42zm14.34 0-1.42 1.42 1.42 1.42 1.42-1.42-1.42-1.42z"/></svg>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Main">
+      <a class="brand" href="index.html">
+        <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><g transform="rotate(-22 16 16)"><path class="ring" d="M3 16 A13 4.2 0 0 1 29 16" opacity=".5"/><circle cx="16" cy="16" r="7" style="fill:var(--bg)"/><path class="ring" d="M3 16 A13 4.2 0 0 0 29 16"/></g></svg>
+        <span>Hassan El Bouz</span>
+      </a>
+      <div class="nav-right">
+        <ul class="nav-list" id="nav-list">
+          <li><a class="nav-link" href="projects.html" aria-current="page">Projects</a></li>
+          <li><a class="nav-link" href="publications.html">Publications</a></li>
+          <li><a class="nav-link" href="cv.html">CV</a></li>
+          <li><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+        <div class="theme-switch" role="group" aria-label="Color theme">
+          <button type="button" data-theme-set="galactic" aria-pressed="true" title="Galactic theme">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l1.9 6.2 6.1 2.3-6.1 2.3L12 19.5l-1.9-6.2L4 11l6.1-2.3z"/><circle cx="19" cy="4.5" r="1.3"/><circle cx="5" cy="19" r="1"/></svg>
+            <span class="label">Galactic</span>
           </button>
-        </li>
-      </ul>
+          <button type="button" data-theme-set="quantum" aria-pressed="false" title="Quantum theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>
+            <span class="label">Quantum</span>
+          </button>
+        </div>
+        <button class="icon-btn menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-list">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+        </button>
+      </div>
     </nav>
   </header>
 
-  <main class="wrap">
-    <section class="page-title">
-      <h1>Projects</h1>
-      <div class="page-subtitle">Explorations in quantum, math, and ML</div>
-    </section>
+  <main id="main" class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Projects</p>
+      <h1>Things I’ve built</h1>
+      <p>Explorations in quantum computing, mathematics and machine learning. Code is linked wherever it’s public.</p>
+    </header>
 
-    <div class="tools">
-      <input id="search" class="search" type="search" placeholder="Search by title, keywords, tech…" />
-      <button class="tag" data-tag="ml" data-active="false">ML</button>
-      <button class="tag" data-tag="quantum" data-active="false">Quantum</button>
-      <button class="tag" data-tag="algorithms" data-active="false">Algorithms</button>
-      <button class="tag" id="clearFilters" data-active="false">Clear</button>
+    <div class="filters" role="search">
+      <label class="sr-only" for="search">Search projects</label>
+      <input id="search" class="search" type="search" placeholder="Search by title, method or tool…  ( / )" autocomplete="off">
+      <button class="filter-btn" type="button" data-tag="quantum" aria-pressed="false">Quantum</button>
+      <button class="filter-btn" type="button" data-tag="ml" aria-pressed="false">ML</button>
+      <button class="filter-btn" type="button" data-tag="algorithms" aria-pressed="false">Algorithms</button>
+      <button class="filter-clear" type="button" id="clearFilters" hidden>Clear</button>
     </div>
+    <p class="result-count" id="resultCount" aria-live="polite">4 projects</p>
 
-    <div id="projGrid" class="smart-grid">
+    <ol class="entries" data-filter-list>
+      <li class="entry featured" id="qcebm" data-tags="quantum ml" data-keywords="qcbm born machine energy based model qiskit ibm quantum mnist 100 qubits cern generative ising">
+        <div class="entry-meta"><span class="kind">Featured</span>Feb 2026 –<br>present<br><span class="status">private</span></div>
+        <div>
+          <h2>Quantum Circuit Energy Born Machines</h2>
+          <p class="byline">CERN Quantum Technology Initiative · with Dr. Michele Grossi</p>
+          <ul class="points">
+            <li>Developed a novel training algorithm that associates an energy to a circuit: minimizing the energy yields the trained circuit.</li>
+            <li>Derived a novel optimization engine that gives the training loss in closed analytic form, reducing the cost from O(2<sup>n</sup>) to O(n<sup>k+1</sup>) for k-body Ising couplings, with qubit-independent overhead.</li>
+            <li>Implemented the method as a reusable Python library (preprocessing, training, sampling) over multiple simulator backends and IBM Quantum hardware.</li>
+            <li>Used it to scale generative training to 100 qubits, a regime closed to state-vector methods, sampling legible handwritten digits at 6 ms per sample.</li>
+          </ul>
+          <ul class="tags"><li class="tag">quantum machine learning</li><li class="tag">Qiskit</li><li class="tag">circuit design &amp; transpilation</li><li class="tag">job orchestration</li></ul>
+          <div class="actions">
+            <a class="btn btn-sm" href="publications.html">Paper in preparation</a>
+            <span class="btn btn-sm" aria-disabled="true">Code is private</span>
+          </div>
+        </div>
+      </li>
 
-      <article class="card card--proj gold-feature" data-tags="ml" data-keywords="autoencoder pytorch sparse entropy pruning">
-        <div class="card-head">
+      <li class="entry" id="peaked-circuits" data-tags="quantum" data-keywords="peaked circuit sampling quantum advantage benchmark spoofing light-cone peps tensor network quantech workshop">
+        <div class="entry-meta"><span class="kind">Ongoing</span>2026</div>
+        <div>
+          <h2>Peaked Circuit Sampling</h2>
+          <p class="byline">QuanTech Workshop, ETH Zurich · four-person team</p>
+          <p class="desc">
+            Verifiable, hardware-aware benchmarks for quantum advantage. We design peaked-circuit families under realistic
+            gate-set, connectivity and noise constraints, then stress-test them against classical spoofing attacks:
+            light-cone methods, greedy peak search and PEPS tensor-network contraction.
+          </p>
+          <ul class="tags"><li class="tag">quantum advantage</li><li class="tag">tensor networks</li><li class="tag">benchmarking</li></ul>
+        </div>
+      </li>
+
+      <li class="entry" id="autoencoder" data-tags="ml" data-keywords="autoencoder pytorch numpy sparse entropy pruning path integral cifar10 mnist hypercoder">
+        <div class="entry-meta"><span class="kind">Project</span>2025<br><span class="status public">public</span></div>
+        <div>
           <h2>Dynamic Structure Autoencoder</h2>
-          <span class="status public"><span>●</span> Public</span>
+          <p class="desc">
+            A self-adjusting neural network that prunes and reshapes itself during training. A path-integral
+            formulation of entropy, added to the loss, pushes the model toward a bottleneck structure.
+            Tested on CIFAR-10 and MNIST; implemented in PyTorch and NumPy.
+          </p>
+          <ul class="tags"><li class="tag">machine learning</li><li class="tag">PyTorch</li><li class="tag">optimization</li></ul>
+          <div class="actions">
+            <a class="btn btn-sm" href="https://github.com/Habouz/Hypercoder" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.24c0 4.5 2.87 8.32 6.84 9.67.5.09.66-.22.66-.48v-1.68c-2.78.61-3.37-1.37-3.37-1.37-.45-1.17-1.1-1.49-1.1-1.49-.9-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.7 0 0 .84-.27 2.75 1.05a9.38 9.38 0 0 1 5 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.44.1 2.7.64.72 1.03 1.63 1.03 2.75 0 3.95-2.34 4.82-4.57 5.08.36.31.68.92.68 1.86v2.76c0 .26.16.57.67.48A10.25 10.25 0 0 0 22 12.24C22 6.58 17.52 2 12 2Z"/></svg>
+              GitHub repository
+            </a>
+          </div>
         </div>
-        <div class="pills"><span class="pill">ML</span><span class="pill">PyTorch</span><span class="pill">Optimization</span></div>
-        <p class="desc">
-A self adjusting neural network architecture that prunes and shapes during training. The model relies on a path-integral formulation of entropy included in the loss function to promote a bottleneck structure. Tested on CIFAR10 and MNIST datasets. Implemented in PyTorch and Numpy.
-        </p>
-        <div class="links">
-          <a class="btn" href="https://github.com/Habouz/Hypercoder" target="_blank" rel="noopener">GitHub Repo</a>
-        </div>
-      </article>
+      </li>
 
-      <article class="card card--proj" data-tags="algorithms" data-keywords="graph coloring …">
-        <div class="card-head">
-          <h2>Graph-Coloring via Markov Chains</h2>
-          <span class="status private"><span>●</span> Private</span>
+      <li class="entry" id="graph-coloring" data-tags="algorithms" data-keywords="graph coloring markov chain monte carlo mcmc sampling counting polynomial manim numpy matplotlib convergence">
+        <div class="entry-meta"><span class="kind">Project</span>2024<br><span class="status">private</span></div>
+        <div>
+          <h2>Graph-coloring via Markov chains</h2>
+          <p class="desc">
+            An algorithm and visualization of a Markov chain Monte Carlo method that samples colorings of a graph
+            and estimates how many there are, in polynomial time. Includes an analysis of how fast the chain converges.
+            Video and code written in Python with Manim, NumPy and Matplotlib.
+          </p>
+          <ul class="tags"><li class="tag">algorithms</li><li class="tag">MCMC</li><li class="tag">Python</li></ul>
+          <figure class="figure">
+            <video controls playsinline preload="none" poster="assets/media/graph-coloring-poster.jpg">
+              <source src="graph-coloring-demo.mp4" type="video/mp4">
+            </video>
+            <figcaption><span>Video walkthrough</span><span class="mono">2:52</span></figcaption>
+          </figure>
+          <div class="actions">
+            <a class="btn btn-sm" href="https://doi.org/10.1002/rsa.3240070205" target="_blank" rel="noopener">Paper it’s based on ↗</a>
+            <span class="btn btn-sm" aria-disabled="true">Code is private</span>
+          </div>
         </div>
-        <div class="pills">
-          <span class="pill">Algorithms</span>
-          <span class="pill">MCMC</span>
-          <span class="pill">Python</span>
-        </div>
-        <p class="desc">
-          Algorithm + Visualization of a Markov Chain Monte Carlo method for sampling and estimating the number of colorings a graph can have in polynomial time. 
-          Video and code done in Python with libraries: Manim, Numpy, Matplotlib. Analysis of the speed of convergence is also present.
-        </p>
-        <div class="links">
-          <a class="btn" href="https://doi.org/10.1002/rsa.3240070205" target="_blank" rel="noopener">Based on this paper</a>
-          <a class="bubble" href="graph-coloring-demo.mp4" target="_blank" rel="noopener" aria-label="Watch video demo">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-            Video demo
-          </a>
-          <span class="btn muted">Code (private)</span>
-        </div>
-      </article>
-    </div>
-
-    <footer>© <span id="y"></span> Hassan Bouz · <a href="mailto:helbouz@ethz.ch">helbouz@ethz.ch</a></footer>
+      </li>
+    </ol>
+    <p class="empty" id="empty" hidden>No projects match that search.</p>
   </main>
 
-  <script src="assets/app.js" defer></script>
-  <script>
-    // Filters + smart spanning (VISIBLE cards)
-    document.addEventListener('DOMContentLoaded', function(){
-      const q      = document.getElementById('search');
-      const tags   = Array.from(document.querySelectorAll('.tag[data-tag]'));
-      const clear  = document.getElementById('clearFilters');
-      const cards  = Array.from(document.querySelectorAll('#projGrid .card'));
-      let active   = new Set();
-
-      function apply(){
-        const text = (q.value || '').toLowerCase().trim();
-        cards.forEach(el=>{
-          const tgs = (el.dataset.tags || '').toLowerCase();
-          const kw  = (el.dataset.keywords || '').toLowerCase();
-          const matchesText = !text || el.textContent.toLowerCase().includes(text) || kw.includes(text);
-          const matchesTags = active.size===0 || [...active].some(t=>tgs.includes(t));
-          el.style.display = (matchesText && matchesTags) ? '' : 'none';
-        });
-        // span logic
-        const visible = cards.filter(el => el.style.display !== 'none');
-        cards.forEach(el => el.classList.remove('span-all'));
-        if (visible.length === 1) visible[0].classList.add('span-all');
-        else if (visible.length % 2 === 1) visible[visible.length - 1].classList.add('span-all');
-      }
-
-      q.addEventListener('input', apply);
-      tags.forEach(b => b.addEventListener('click', ()=>{
-        const t = b.dataset.tag;
-        const on = b.getAttribute('data-active')==='true';
-        b.setAttribute('data-active', String(!on));
-        if(on) active.delete(t); else active.add(t);
-        apply();
-      }));
-      clear.addEventListener('click', ()=>{
-        active.clear();
-        tags.forEach(b=>b.setAttribute('data-active','false'));
-        q.value = '';
-        apply();
-      });
-      apply(); 
-    });
-  </script>
+  <footer class="site-footer" id="contact">
+    <div class="wrap">
+      <div class="contact-cta">
+        <p class="eyebrow">Get in touch</p>
+        <a class="contact-mail grad" href="mailto:helbouz@ethz.ch">helbouz@ethz.ch</a>
+      </div>
+      <div class="footer-inner">
+        <p>© <span data-year>2026</span> Hassan El Bouz · Zürich</p>
+        <ul class="footer-links">
+          <li><a href="https://github.com/Habouz" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://scholar.google.com/citations?user=LHx0P_kAAAAJ" target="_blank" rel="noopener">Google Scholar</a></li>
+          <li><a href="https://linkedin.com/in/hassan-el-bouz-444895177/" target="_blank" rel="noopener">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
