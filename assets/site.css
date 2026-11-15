@@ -37,6 +37,9 @@
   --glow-a: rgba(139, 92, 246, 0.42);
   --glow-b: rgba(236, 72, 153, 0.26);
   --glow-c: rgba(59, 130, 246, 0.30);
+  /* drifting nebula clouds */
+  --neb-1: #8b5cf6; --neb-2: #3b82f6; --neb-3: #ec4899; --neb-4: #6366f1; --neb-5: #a855f7;
+  --neb-alpha: .42;
   --shadow: 0 24px 60px -30px rgba(8, 4, 40, 0.9);
 }
 
@@ -60,6 +63,8 @@
   --glow-a: rgba(255, 122, 26, 0.24);
   --glow-b: rgba(251, 191, 36, 0.16);
   --glow-c: rgba(255, 90, 20, 0.12);
+  --neb-1: #f59e0b; --neb-2: #ea580c; --neb-3: #fbbf24; --neb-4: #b45309; --neb-5: #f97316;
+  --neb-alpha: .26;
   --shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.95);
 }
 
@@ -113,6 +118,32 @@ body::after {
   to   { transform: scale(1.12) translate(-2%, 2%); }
 }
 @media (prefers-reduced-motion: reduce) { body::before { animation: none; } }
+
+/* Animated nebula (added by app.js; the static glow above is the no-JS fallback).
+   Five soft clouds drift on independent paths; overlaps blend additively (screen),
+   so neighbouring palette colors merge into new hues as they pass each other. */
+.has-nebula body::before { display: none; }
+.nebula { position: fixed; inset: 0; z-index: -2; overflow: hidden; pointer-events: none; }
+.nebula .blob {
+  position: absolute; width: 62vmax; height: 62vmax; border-radius: 50%;
+  background: radial-gradient(circle, var(--c) 0%, color-mix(in srgb, var(--c) 35%, transparent) 32%, transparent 64%);
+  mix-blend-mode: screen; opacity: var(--neb-alpha);
+  will-change: transform;
+  animation: var(--path) var(--dur) ease-in-out infinite alternate;
+  animation-delay: var(--delay);
+  transition: opacity .6s ease;
+}
+.nebula .b1 { --c: var(--neb-1); top: -24%; left: -14%; --path: neb-1; --dur: 26s; --delay: -4s; }
+.nebula .b2 { --c: var(--neb-2); top: 28%;  left: 52%;  --path: neb-2; --dur: 31s; --delay: -11s; }
+.nebula .b3 { --c: var(--neb-3); top: 52%;  left: -18%; --path: neb-3; --dur: 34s; --delay: -7s; }
+.nebula .b4 { --c: var(--neb-4); top: -28%; left: 50%;  --path: neb-4; --dur: 29s; --delay: -15s; }
+.nebula .b5 { --c: var(--neb-5); top: 18%;  left: 18%;  --path: neb-5; --dur: 23s; --delay: -9s; width: 46vmax; height: 46vmax; }
+@keyframes neb-1 { 0% { transform: translate3d(0,0,0) scale(1); } 35% { transform: translate3d(34vw,16vh,0) scale(1.22); } 70% { transform: translate3d(12vw,44vh,0) scale(.88); } 100% { transform: translate3d(48vw,6vh,0) scale(1.1); } }
+@keyframes neb-2 { 0% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(-42vw,-26vh,0) scale(1.28); } 100% { transform: translate3d(-14vw,22vh,0) scale(.86); } }
+@keyframes neb-3 { 0% { transform: translate3d(0,0,0) scale(1.05); } 45% { transform: translate3d(44vw,-30vh,0) scale(1.18); } 100% { transform: translate3d(70vw,-6vh,0) scale(.92); } }
+@keyframes neb-4 { 0% { transform: translate3d(0,0,0) scale(.95); } 50% { transform: translate3d(-30vw,40vh,0) scale(.8); } 100% { transform: translate3d(-56vw,12vh,0) scale(1.22); } }
+@keyframes neb-5 { 0% { transform: translate3d(0,0,0) scale(1); } 40% { transform: translate3d(32vw,30vh,0) scale(1.32); } 100% { transform: translate3d(-12vw,-22vh,0) scale(.9); } }
+@media (prefers-reduced-motion: reduce) { .nebula .blob { animation: none; } }
 
 img, video, svg, canvas { display: block; max-width: 100%; }
 
@@ -267,21 +298,18 @@ p { margin: 0; }
   height: calc(100svh - var(--header-h)); min-height: 560px;
   display: grid;
   grid-template-columns: minmax(230px, 300px) 1fr minmax(250px, 330px);
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: auto 1fr;
   grid-template-areas:
-    "eyebrow eyebrow hud"
-    "toc     .   abstract"
-    "name    name name";
+    "name name hud"
+    "toc  .    abstract";
   column-gap: 32px;
-  padding: clamp(18px, 3.5vh, 36px) max(var(--gutter), calc((100% - var(--maxw)) / 2 + var(--gutter))) 0;
+  padding: clamp(22px, 4.5vh, 48px) max(var(--gutter), calc((100% - var(--maxw)) / 2 + var(--gutter))) clamp(24px, 5vh, 56px);
   overflow: hidden;
   pointer-events: none; /* the canvas underneath receives drags; controls opt back in */
 }
 .stage a, .stage button, .stage video { pointer-events: auto; }
 .stage-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: auto; touch-action: none; }
-.stage > .stage-eyebrow, .stage > .hud, .stage > .toc, .stage > .abstract { position: relative; z-index: 2; }
-
-.stage-eyebrow { grid-area: eyebrow; align-self: start; }
+.stage > .hud, .stage > .toc, .stage > .abstract { position: relative; z-index: 2; }
 
 /* Fig. 1 readouts */
 .hud { grid-area: hud; justify-self: end; text-align: right; font-family: var(--font-mono); font-size: 11.5px; line-height: 1.8; color: var(--muted); }
@@ -340,11 +368,12 @@ p { margin: 0; }
 .socials a:hover { color: var(--accent); background: var(--surface-hover); }
 .socials svg { width: 18px; height: 18px; }
 
-/* The name, set like a paper's author line (behind the figure, so moons fly across it) */
-.byline-block { grid-area: name; position: relative; z-index: 0; align-self: end; padding-bottom: clamp(16px, 3.4vh, 36px); }
+/* Title block at the top, like a paper: subject line, author, affiliation footnote.
+   It sits behind the figure, so launched moons fly across it. */
+.byline-block { grid-area: name; position: relative; z-index: 0; align-self: start; }
 .giant {
-  margin: 0; white-space: nowrap;
-  font-size: clamp(40px, min(5.4vw, 9.5vh), 84px); line-height: 1; letter-spacing: -.035em;
+  margin: clamp(10px, 1.8vh, 18px) 0 0; white-space: nowrap;
+  font-size: clamp(40px, min(5vw, 9vh), 76px); line-height: 1; letter-spacing: -.035em;
   color: var(--text);
 }
 .giant sup, .affil sup { font-family: var(--font-mono); font-weight: 500; color: var(--accent); }
@@ -364,12 +393,12 @@ p { margin: 0; }
     height: auto; min-height: 0; overflow: visible;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: none;
-    grid-template-areas: "eyebrow" "name" "fig" "hud" "abstract" "toc";
+    grid-template-areas: "name" "fig" "hud" "abstract" "toc";
     row-gap: 18px; padding-bottom: 32px;
     pointer-events: auto;
   }
   .stage-canvas { position: relative; inset: auto; grid-area: fig; width: 100%; max-width: 420px; height: auto; aspect-ratio: 1 / 1; justify-self: center; margin: -12px 0 -18px; }
-  .byline-block { z-index: 2; padding-bottom: 0; }
+  .byline-block { z-index: 2; }
   .giant { white-space: normal; font-size: clamp(42px, 12.5vw, 72px); line-height: 1; }
   .hud { justify-self: center; text-align: center; }
   .toc-preview { display: none; }
@@ -592,3 +621,61 @@ details.disclose p { color: var(--text-2); padding: 6px 0 10px; }
 [hidden] { display: none !important; }
 
 .page-lead p strong { color: var(--text); font-weight: 600; }
+
+/* Quantum circuit in curved spacetime: faint white overlay, galactic theme only (built by app.js) */
+.circuit-overlay {
+  position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;
+  color: #fff; opacity: .05; transition: opacity .6s ease;   /* fainter behind text-heavy pages */
+}
+body:has(.stage) .circuit-overlay { opacity: .085; }          /* stronger on the homepage */
+/* scoped to the drawing groups: the <mask> rects must keep their own black/white fills */
+.circuit-overlay .wires path, .circuit-overlay .gates path, .circuit-overlay .gates rect, .circuit-overlay .gates circle {
+  fill: none; stroke: currentColor; stroke-width: 1.2; vector-effect: non-scaling-stroke;
+}
+.circuit-overlay .gates .solid { fill: currentColor; }
+.circuit-overlay text { fill: currentColor; font-family: var(--font-mono); font-size: 15px; }
+.circuit-overlay .eq { font-family: var(--font-body); font-style: italic; font-size: 22px; opacity: .9; }
+.circuit-overlay .idx { font-size: 14px; }
+:root[data-theme="quantum"] .circuit-overlay { opacity: 0; }
+@media (max-width: 900px) { .circuit-overlay, body:has(.stage) .circuit-overlay { opacity: .05; } }
+.circuit-overlay .gates .dash { stroke-dasharray: 6 6; }
+
+/* Glow travelling the circuit (galactic only, built by app.js): a bright copy of the circuit,
+   revealed only inside moving soft spotlights — only the circuit lines light up, never the background */
+:root, :root[data-theme="galactic"] { --pulse: #67e8f9; } /* electric light blue (was starlight yellow #fcd34d) */
+.circuit-pulses {
+  position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;
+  opacity: .35; transition: opacity .6s ease;
+}
+body:has(.stage) .circuit-pulses { opacity: .75; }
+:root[data-theme="quantum"] .circuit-pulses { opacity: 0; }
+.circuit-pulses .lit .wires path, .circuit-pulses .lit .gates path, .circuit-pulses .lit .gates rect, .circuit-pulses .lit .gates circle {
+  fill: none; stroke: var(--pulse); stroke-width: 1.4; vector-effect: non-scaling-stroke;
+}
+.circuit-pulses .lit .gates .solid { fill: var(--pulse); }
+.circuit-pulses .lit .gates .dash { stroke-dasharray: 6 6; }
+.circuit-pulses .lit text { fill: var(--pulse); font-family: var(--font-mono); font-size: 15px; }
+@media (prefers-reduced-motion: reduce) { .circuit-pulses { display: none; } }
+
+/* Quantum theme overlay (built by app.js): static faint Feynman diagrams, plus a canvas of
+   virtual particle–antiparticle pairs (gold / orange) appearing from and vanishing into the vacuum. */
+:root { --flow: #ffe7a8; }
+.feyn-overlay, .vacuum {
+  position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;
+  opacity: 0; transition: opacity .6s ease;
+}
+.feyn-overlay { color: #fff; }
+:root[data-theme="quantum"] .feyn-overlay { opacity: .05; }
+:root[data-theme="quantum"] body:has(.stage) .feyn-overlay { opacity: .09; }
+:root[data-theme="quantum"] .vacuum { opacity: .45; }
+:root[data-theme="quantum"] body:has(.stage) .vacuum { opacity: .9; }
+.feyn-overlay .lines path, .feyn-overlay .lines circle { fill: none; stroke: currentColor; stroke-width: 1.3; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.feyn-overlay .lines .solid { fill: currentColor; stroke: none; }
+.feyn-overlay .lines .dash { stroke-dasharray: 7 6; }
+.feyn-overlay text { fill: currentColor; }
+.feyn-overlay .eq { font-family: var(--font-body); font-style: italic; font-size: 22px; opacity: .9; }
+.feyn-overlay .idx { font-size: 14px; }
+@media (max-width: 900px) {
+  :root[data-theme="quantum"] .feyn-overlay, :root[data-theme="quantum"] body:has(.stage) .feyn-overlay { opacity: .05; }
+}
+@media (prefers-reduced-motion: reduce) { .vacuum { display: none; } }
