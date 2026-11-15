@@ -263,29 +263,62 @@
   }
 
   /* The galactic circuit as a living system: gravity (lensing) is on where the planet is (the
-     homepage) and off elsewhere; switching pages tweens it so the circuit bends or relaxes. */
+     homepage) and off elsewhere; switching pages tweens it so the circuit bends or relaxes.
+     The lensing displacement is linear in the strength, so every coordinate moves on a straight
+     line between the flat and fully-lensed drawings. Both are built once; the tween only
+     interpolates numbers in the existing elements' attributes (no rebuilding, no re-parsing). */
   function createCircuit(afterEl, lensed) {
     const FULL = 13000;
-    let strength = lensed ? FULL : 0, tween = 0;
-    const first = buildCircuit({ strength });
-    afterEl.insertAdjacentHTML('afterend', first.svg);
+    const flat = buildCircuit({ strength: 0 }), full = buildCircuit({ strength: FULL });
+    afterEl.insertAdjacentHTML('afterend', (lensed ? full : flat).svg);
     const overlay = document.querySelector('.circuit-overlay');
-    const pulses = startPulses(first);
-    const render = () => { const c = buildCircuit({ strength }); overlay.innerHTML = c.inner; pulses.update(c); };
+    const pulses = startPulses(lensed ? full : flat);
+    const layer = document.querySelector('.circuit-pulses');
+
+    // Pair every live element that has geometry with its flat/full attribute values
+    const NUM = /-?\d+(?:\.\d+)?/g;
+    const tokens = str => ({ parts: str.split(NUM), nums: (str.match(NUM) || []).map(Number) });
+    const geometryOf = markup => {
+      const svg = new DOMParser().parseFromString(`<svg xmlns="http://www.w3.org/2000/svg">${markup}</svg>`, 'image/svg+xml').documentElement;
+      return [...svg.querySelectorAll('[d], [transform]')];
+    };
+    const tracks = [];
+    const pair = (liveRoot, flatMarkup, fullMarkup) => {
+      const live = [...liveRoot.querySelectorAll('[d], [transform]')], A = geometryOf(flatMarkup), B = geometryOf(fullMarkup);
+      live.forEach((el, i) => ['d', 'transform'].forEach(attr => {
+        if (!el.hasAttribute(attr) || !A[i] || !B[i]) return;
+        const a = tokens(A[i].getAttribute(attr)), b = tokens(B[i].getAttribute(attr));
+        if (a.nums.length === b.nums.length) tracks.push({ el, attr, parts: a.parts, from: a.nums, to: b.nums });
+      }));
+    };
+    pair(overlay, flat.inner, full.inner);
+    pair(layer.querySelector('#lit-cut'), flat.cutsSvg, full.cutsSvg);
+    pair(layer.querySelector('.lit .wires'), flat.wiresSvg, full.wiresSvg);
+    pair(layer.querySelector('.lit .gates'), flat.gatesSvg, full.gatesSvg);
+
+    let k = lensed ? 1 : 0, tween = 0;      // k = strength / FULL
+    const paint = () => {
+      for (const t of tracks) {
+        let out = t.parts[0];
+        for (let i = 0; i < t.from.length; i++) out += (t.from[i] + (t.to[i] - t.from[i]) * k).toFixed(1) + t.parts[i + 1];
+        t.el.setAttribute(t.attr, out);
+      }
+    };
     return {
-      setLensing(on) {
-        const from = strength, to = on ? FULL : 0;
-        if (from === to) return;
+      setLensing(on, delay = 0) {
+        const target = on ? 1 : 0;
         cancelAnimationFrame(tween);
+        if (k === target) return;
+        const done = () => pulses.update(target ? full : flat);   // glows follow the final geometry
         const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (reduce || root.getAttribute('data-theme') === 'quantum') { strength = to; render(); return; }
-        const t0 = performance.now(), DUR = 1100;
-        let frameNo = 0;
+        if (reduce || root.getAttribute('data-theme') === 'quantum') { k = target; paint(); done(); return; }
+        const from = k, t0 = performance.now() + delay, DUR = 1100;
         const step = now => {
-          const t = Math.min(1, (now - t0) / DUR), e = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-          strength = from + (to - from) * e;
-          if (t === 1 || frameNo++ % 2 === 0) render();   // ~30 fps is plenty for a slow bend
-          if (t < 1) tween = requestAnimationFrame(step);
+          const t = Math.max(0, Math.min(1, (now - t0) / DUR));
+          const e = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+          k = from + (target - from) * e;
+          if (now >= t0) paint();
+          if (t < 1) tween = requestAnimationFrame(step); else done();
         };
         tween = requestAnimationFrame(step);
       },
@@ -563,6 +596,17 @@
       host.addEventListener('focusout', pause);
     });
 
+    // Figure videos that play (muted, looping) only while on screen
+    if ('IntersectionObserver' in window) {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const io = new IntersectionObserver(entries => entries.forEach(e => {
+        const v = e.target;
+        if (e.isIntersecting && !reduce && !v.closest('[hidden]')) v.play().catch(() => {});
+        else v.pause();
+      }), { threshold: 0.35 });
+      document.querySelectorAll('video[data-autoplay-visible]').forEach(v => io.observe(v));
+    }
+
     // Copy-to-clipboard buttons
     document.querySelectorAll('[data-copy]').forEach(btn => {
       btn.addEventListener('click', async () => {
@@ -717,13 +761,15 @@
       const outgoing = [oldMain, oldFooter].filter(Boolean);
       const motion = !reduce.matches;
       await Promise.all(outgoing.map(el => el.animate(
-        [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: motion ? 'translateY(10px)' : 'none' }],
-        { duration: motion ? 180 : 80, easing: 'ease-in', fill: 'forwards' }).finished.catch(() => {})));
+        [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: motion ? 'translateY(-8px)' : 'none' }],
+        { duration: motion ? 170 : 80, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' }).finished.catch(() => {})));
       if (ticket !== navigating) return;
 
       teardownPage();
       const newMain = document.adoptNode(doc.querySelector('main#main'));
       const newFooter = doc.querySelector('body > footer.site-footer');
+      newMain.style.opacity = '0';                       // stays invisible until layout has settled
+      if (newFooter) newFooter.style.opacity = '0';
       oldMain.replaceWith(newMain);
       if (oldFooter) oldFooter.remove();
       if (newFooter) newMain.after(document.adoptNode(newFooter));
@@ -745,14 +791,21 @@
       else window.scrollTo(0, push ? 0 : (history.state && history.state.y) || 0);
 
       initPage();
-      if (circuit) circuit.setLensing(!!document.querySelector('.stage'));
+      if (circuit) circuit.setLensing(!!document.querySelector('.stage'), motion ? 340 : 0);  // after the slide-in
       newMain.setAttribute('tabindex', '-1');
       newMain.focus({ preventScroll: true });
 
+      // wait two frames (layout + first paint at opacity 0), then flow in from below — same
+      // direction the old content left in, so the motion never reverses
+      await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+      if (ticket !== navigating) return;
       const incoming = [newMain, newFooter].filter(Boolean);
-      incoming.forEach(el => el.animate(
-        [{ opacity: 0, transform: motion ? 'translateY(-10px)' : 'none' }, { opacity: 1, transform: 'none' }],
-        { duration: motion ? 340 : 80, easing: 'cubic-bezier(.2,.8,.2,1)' }));
+      incoming.forEach(el => {
+        el.style.opacity = '';
+        el.animate(
+          [{ opacity: 0, transform: motion ? 'translateY(12px)' : 'none' }, { opacity: 1, transform: 'none' }],
+          { duration: motion ? 380 : 80, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
+      });
     }
   }
 
