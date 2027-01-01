@@ -1,0 +1,164 @@
+/* Lecture notes: an interactive map of a course. The text sits on the ruled lines, as on the other pages. */
+
+:root { --gold: color-mix(in srgb, var(--secondary-deep) 62%, var(--ink)); }  /* the secondary color, dark enough for text */
+
+.course-intro { max-width: 38.5rem; margin: 0 auto calc(2 * var(--row)); color: var(--muted); text-wrap: pretty; }
+
+/* Contents and definitions on the left, the notes beside them */
+main:has(.course) { max-width: 61rem; }
+.course { display: grid; grid-template: "toc main" auto "defs main" 1fr / 12rem minmax(0, 41rem); justify-content: center; gap: 0 3rem; }
+.course-side { grid-area: toc / toc / defs / defs; position: sticky; top: var(--row); align-self: start; max-height: calc(100vh - 2 * var(--row)); overflow: auto; overscroll-behavior: contain; padding-right: .4rem; background: var(--paper); font-size: .95rem; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.course-main { grid-area: main; min-width: 0; }
+
+.toc a, .defs a { color: var(--ink); text-decoration: none; }
+.toc li, .defs li { line-height: 1.35; padding-bottom: .5rem; }
+.toc ol, .defs ol { margin: 0; padding: 0; list-style: none; }
+.toc a { display: flex; gap: .5rem; }
+.toc .tn { flex: none; width: 1.5rem; color: var(--muted); }
+.toc a:hover, .defs a:hover .dn { text-decoration: underline; text-decoration-color: var(--secondary-deep); }
+.navhead, .defs summary { padding-bottom: .5rem; line-height: 1.35; font-weight: 500; }
+.defs { margin-top: .6rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.defs summary { cursor: pointer; }
+.defs a { display: block; }
+.defs .ds { display: block; color: var(--muted); font-size: .85em; }
+.defs a.open .dn { color: var(--gold); }
+
+/* The three views */
+.views { position: relative; display: flex; flex-wrap: wrap; gap: 0 1.8rem; margin-bottom: var(--row); }
+.views::after { content: ""; position: absolute; inset: auto 0 3px; height: 1px; background: var(--line); }
+.views button { position: relative; padding: 0; border: 0; background: none; color: var(--muted); font: inherit; font-size: 1.1rem; line-height: var(--row); cursor: pointer; }
+.views button:hover { color: var(--ink); }
+.views button[aria-selected="true"] { color: var(--ink); }
+.views button[aria-selected="true"]::after { content: ""; position: absolute; z-index: 1; inset: auto 0 2px; height: 3px; background: var(--secondary-deep); }
+
+.course p, .course ol, .course ul { margin: 0; }
+.chapter { margin-bottom: calc(2 * var(--row)); scroll-margin-top: var(--row); }
+.chapter h2 { display: flex; gap: .8rem; align-items: baseline; margin: 0 0 var(--row); }
+.chapter h2 .cnum { color: var(--muted); }
+.course .mn-status, .course .tbintro, .course .chapter > .note { margin-bottom: var(--row); color: var(--muted); font-style: italic; }
+.course .item + .note { margin-top: var(--row); }
+
+/* One numbered statement */
+.item, .tbsec { position: relative; padding-bottom: var(--row); scroll-margin-top: var(--row); transition: background-color .9s ease; }
+.item { display: grid; grid-template-columns: 2.7rem minmax(0, 1fr); gap: 0 .5rem; }
+.item::before, .tbsec::before { content: ""; position: absolute; inset: -4px 0 auto; height: 1px; background: var(--line); }
+.item.flash, .tbsec.flash { background: color-mix(in srgb, var(--secondary) 45%, transparent); transition: none; }
+.item.peeking { background: color-mix(in srgb, var(--secondary) 18%, transparent); }
+.item .num { display: block; color: var(--muted); font-size: 1.1rem; text-decoration: none; }
+.item a.num:hover { color: var(--ink); }
+.pbtn, .mn-add, .mn-edit { padding: 0; border: 0; background: none; color: var(--muted); font: inherit; font-size: .85rem; line-height: var(--row); font-style: italic; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; text-decoration-color: var(--secondary-deep); cursor: pointer; }
+.pbtn, .mn-add { display: block; }
+.pbtn:hover, .pbtn[aria-expanded="true"], .mn-add:hover, .mn-edit:hover { color: var(--ink); }
+.stmt { cursor: help; }
+.ex .stmt { cursor: auto; }
+.nl { color: var(--muted); font-size: .9rem; }
+.nl .star { color: var(--gold); }
+.ex .nl { color: var(--ink); font-size: 1rem; font-weight: 500; }
+.course b, .bubble b { font-weight: 600; }
+.stmt ul { padding-left: 1.2rem; list-style: disc; }
+.hyp, .tools, .exl { display: grid; grid-template-columns: 3.1rem minmax(0, 1fr); gap: 0 .5rem; }
+.lab { color: var(--muted); font-style: italic; }
+.hyp .lab { color: var(--gold); }
+.tools ol { padding-left: 1.2rem; }
+.tools ol ul { padding-left: 1.1rem; list-style: circle; }
+.exl, .exl .lab { color: var(--muted); font-size: .9rem; }
+.ref { white-space: nowrap; }
+.term { border-radius: 2px; text-decoration: underline dotted var(--secondary-deep); text-decoration-thickness: 1.5px; text-underline-offset: .25em; cursor: help; }
+.term.open { background: color-mix(in srgb, var(--secondary) 35%, transparent); }
+.endb { line-height: 0; margin-left: .35rem; color: var(--muted); font-size: .85rem; font-style: italic; }
+.figbtn { padding: 0 .55rem; border: 0; border-radius: 3px; background: var(--primary); color: var(--light); font: inherit; font-size: .82rem; line-height: 1.35rem; white-space: nowrap; cursor: pointer; }
+.figbtn:hover { color: var(--secondary); }
+
+.tbsec h3 { font-size: 1.1rem; font-weight: 500; }
+.tbsec ul { padding-left: 1.2rem; list-style: disc; }
+
+/* Formulas do not push the lines of text apart. Only the few very tall ones do, and then by whole rows. */
+.course-main .katex .katex-base { height: 0; margin-top: -8px; }
+.course-main .katex .katex-base.tall, .course-main .katex.wide .katex-base { height: auto; margin-top: 0; }
+.katex.wide { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: bottom; }
+
+.sumt { margin: var(--row) 0 0; }
+.sumt figcaption { font-weight: 500; }
+.tscroll { overflow-x: auto; overflow-y: hidden; }
+.sumt table { width: 100%; border-spacing: 0; }
+.sumt :is(th, td) { padding: 0 .9rem 0 0; background: linear-gradient(var(--line) 0 0) 0 calc(100% - 3px) / 100% 1px no-repeat; font-weight: 400; text-align: left; vertical-align: top; }
+.sumt thead th { background-image: linear-gradient(var(--muted) 0 0); }
+
+/* A visitor's own notes, kept in their browser */
+.mn-lab { display: flex; justify-content: space-between; color: var(--gold); font-size: .85rem; font-style: italic; }
+.mn-box { margin-left: -.8rem; padding-left: calc(.8rem - 2px); border-left: 2px solid var(--secondary-deep); }
+.mn-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.mn-form textarea { display: block; width: 100%; height: calc(3 * var(--row)); padding: 0 .5rem; border: 1px solid var(--muted); border-radius: 3px; background: color-mix(in srgb, var(--paper) 50%, #fff); color: var(--ink); font: inherit; line-height: var(--row); resize: none; }
+.mn-row { display: flex; gap: 1rem; color: var(--muted); font-size: .85rem; }
+.mn-row button { padding: 0; border: 0; background: none; color: var(--primary-text); font: inherit; line-height: var(--row); text-decoration: underline; cursor: pointer; }
+
+/* Windows that open over the page: a statement, a proof, a definition, a picture */
+.bubble { position: fixed; z-index: 20; display: none; max-width: min(33rem, calc(100vw - 1rem)); border: 1px solid var(--line); border-radius: 3px; background: color-mix(in srgb, var(--paper) 55%, #fff); color: var(--ink); box-shadow: 0 .4rem 1.6rem color-mix(in srgb, var(--primary) 28%, transparent); font-size: .95rem; line-height: 1.5; }
+.bubble.on { display: block; }
+.bubble p { margin: 0 0 .6rem; }
+.bubble p:last-child { margin-bottom: 0; }
+.bubble button { padding: 0 .2rem; border: 0; background: none; color: var(--muted); font: inherit; font-size: 1.3rem; line-height: 1; cursor: pointer; }
+.bubble .katex-display { margin: .3rem 0 .7rem; overflow-x: auto; overflow-y: hidden; padding-block: .2rem; }
+.bubble-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .5rem .9rem .4rem; font-weight: 500; }
+#pop { padding: .6rem .9rem; pointer-events: none; }
+#pop .pn { margin-right: .4rem; color: var(--muted); }
+#pop :is(.stmt, .stmt p, .nl) { display: inline; }
+#pop .nl { margin-right: .4rem; }
+#pop .hyp { margin-top: .4rem; }
+#peek { z-index: 15; flex-direction: column; max-width: none; }
+#peek.on { display: flex; }
+#peek .bubble-head { border-bottom: 1px solid var(--line); font-style: italic; }
+#peek .pclose { display: none; }
+#peek.pinned .pclose { display: block; }
+#peek .pb { overflow: auto; overscroll-behavior: contain; padding: .7rem .9rem .9rem; }
+#peek .pnote { margin-bottom: .7rem; padding-left: .7rem; border-left: 2px solid var(--secondary-deep); white-space: pre-wrap; }
+#peek .pnote b { display: block; color: var(--gold); font-size: .85rem; font-style: italic; font-weight: 400; }
+#defpop { z-index: 22; max-height: min(60vh, 26rem); overflow: auto; overscroll-behavior: contain; padding: .6rem .9rem; }
+#defpop .def + .def { margin-top: .6rem; padding-top: .6rem; border-top: 1px solid var(--line); }
+#defpop .dt { color: var(--gold); font-style: italic; }
+#figpop { z-index: 30; width: min(31rem, calc(100vw - 1rem)); overflow: hidden; }
+#figpop .fsvg { background: var(--primary); }
+#figpop svg { display: block; width: 100%; height: auto; }
+#figpop .fax { stroke: var(--light-muted); stroke-width: 1; }
+#figpop .fl { fill: none; stroke: var(--sky); stroke-width: 2; stroke-linejoin: round; }
+#figpop .fl2 { fill: none; stroke: var(--secondary); stroke-width: 1.5; stroke-dasharray: 5 4; }
+#figpop .fghost { stroke: var(--light-muted); stroke-width: 3; opacity: .45; }
+#figpop .fstem { stroke: var(--sky); stroke-width: 2.2; }
+#figpop .fstem2 { stroke: var(--secondary); stroke-width: 2.2; }
+#figpop .fdot { fill: var(--sky); }
+#figpop .fdot2 { fill: var(--secondary); }
+#figpop .ftxt { fill: var(--light-muted); font-size: 12px; }
+#figpop .fc { display: flex; align-items: center; gap: .8rem; padding: .5rem .9rem 0; }
+#figpop input { flex: 1; min-width: 0; accent-color: var(--secondary-deep); }
+#figpop output { min-width: 6.5rem; }
+#figpop .finfo { padding: 0 .9rem; color: var(--muted); font-size: .9em; min-height: 1.5em; }
+#figpop .fcap { padding: .4rem .9rem .8rem; }
+#back { position: fixed; z-index: 14; right: 1.2rem; bottom: 1.2rem; display: none; padding: .35rem 1rem; border: 0; border-radius: 3px; background: var(--primary); color: var(--light); font: inherit; line-height: 1.5; cursor: pointer; }
+#back.on { display: block; }
+
+/* Wide screens: the definitions get a column of their own, and proofs open over it */
+@media (min-width: 110rem) {
+  main:has(.course) { max-width: 82rem; }
+  .course { grid-template: "toc main defs" / 12rem minmax(0, 41rem) 15rem; }
+  .course-side { display: contents; }
+  .toc, .defs { position: sticky; top: var(--row); align-self: start; max-height: calc(100vh - 2 * var(--row)); overflow: auto; overscroll-behavior: contain; background: var(--paper); font-size: .95rem; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+  .toc { grid-area: toc; }
+  .defs { grid-area: defs; margin: 0; padding: 0; border: 0; }
+}
+@media (max-width: 66rem) {
+  .course { display: block; }
+  .course-side { position: static; max-height: none; background: none; margin-bottom: calc(2 * var(--row)); overflow: visible; }
+  .toc ol { display: flex; flex-wrap: wrap; gap: 0 1.3rem; }
+  .toc .tn { width: auto; }
+  .defs ol { columns: 2; }
+  .defs li { break-inside: avoid; }
+  .item { grid-template-columns: 2.3rem minmax(0, 1fr); }
+}
+@media (max-width: 48rem) {
+  .hyp, .tools, .exl { grid-template-columns: minmax(0, 1fr); }
+  .exl { position: relative; top: 1px; }
+  .views { gap: 0 1.2rem; }
+  .views button { font-size: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) { .item, .tbsec { transition: none; } }
+@media print { .course-side, .views, .mn, .pbtn, .figbtn, #back { display: none; } }

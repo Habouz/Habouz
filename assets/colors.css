@@ -1,0 +1,42 @@
+/* The colors of this site. Every page, drawing and animation takes its colors from here. */
+
+:root {
+  --paper: #f6eedb;  /* 1. The background: paper from an old novel */
+
+  /* 2. The primary color, 3. the secondary color and 4. its partner, sky blue, as they are when nothing moves. */
+  --primary: #16262a; --primary-text: #18575d; --sky: #8cd3f0; --secondary: #efbe6c; --secondary-deep: #ae7c10;
+
+  /* Made from the colors above */
+  --ink: #20282a;
+  --muted: color-mix(in srgb, var(--ink) 72%, var(--paper));
+  --line: color-mix(in srgb, var(--ink) 27%, var(--paper));
+  --rule: color-mix(in srgb, var(--primary-text) 10%, transparent);  /* the ruled lines */
+  --light: color-mix(in srgb, var(--paper) 90%, #16262a);      /* text and lines on dark */
+  --light-muted: color-mix(in srgb, var(--paper) 62%, #16262a);
+  --light-faint: color-mix(in srgb, var(--paper) 9%, transparent);
+}
+
+/* The colors drift together, once around in two minutes. The primary goes from green to turquoise, cyan
+   and blue, the secondary from yellow to amber and orange, and the sky blue from light blue to aqua.
+   primary: the sidebar and dark panels. primary-text: links on paper.
+   secondary: on dark. secondary-deep: on paper. sky: lines in the drawings. */
+@keyframes tide {
+  0%, 100% { --primary: #16262a; --primary-text: #18575d; --sky: #8cd3f0; --secondary: #efbe6c; --secondary-deep: #ae7c10; }
+  20% { --primary: #112e24; --primary-text: #265847; --sky: #9fccfb; --secondary: #e3c96e; --secondary-deep: #9f8409; }
+  40% { --primary: #063130; --primary-text: #195856; --sky: #90d1f4; --secondary: #eac26b; --secondary-deep: #a87f09; }
+  60% { --primary: #04303b; --primary-text: #1d5564; --sky: #87d6ea; --secondary: #f1b96b; --secondary-deep: #b27916; }
+  80% { --primary: #0d2a3e; --primary-text: #2c516c; --sky: #84d7dd; --secondary: #efaa69; --secondary-deep: #ba7327; }
+}
+
+/* The animation is paused: a line of script in each page sets --tide from the clock once a second,
+   so the colors carry on from page to page. Without the script they stay as they are at the top. */
+@media (prefers-reduced-motion: no-preference) {
+  :root { animation: tide 120s linear var(--tide, 0s) infinite paused; }
+}
+
+/* This lets the browser blend the colors smoothly. */
+@property --primary { syntax: "<color>"; inherits: true; initial-value: #16262a; }
+@property --primary-text { syntax: "<color>"; inherits: true; initial-value: #18575d; }
+@property --sky { syntax: "<color>"; inherits: true; initial-value: #8cd3f0; }
+@property --secondary { syntax: "<color>"; inherits: true; initial-value: #efbe6c; }
+@property --secondary-deep { syntax: "<color>"; inherits: true; initial-value: #ae7c10; }

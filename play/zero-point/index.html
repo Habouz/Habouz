@@ -5,31 +5,36 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Play Zero Point · Hassan Bouz</title>
   <meta name="description" content="Zero Point, a game about quantum field theory by Hassan Bouz, in the browser.">
-  <meta name="theme-color" content="#0f1b1f">
+  <meta name="theme-color" content="#16262a">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="../../assets/fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
+  <script>  // Fetch the font early. Only online: for a page opened as a file, Safari would then not load it at all.
+    if (location.protocol !== 'file:') document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as: 'font', type: 'font/woff2', crossOrigin: '', href: '../../assets/fonts/eb-garamond.woff2' }));
+  </script>
+  <link rel="stylesheet" href="../../assets/colors.css?v=2027-01-01.75">
   <style>
     @font-face { font-family: "EB Garamond"; src: url("../../assets/fonts/eb-garamond.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
     @view-transition { navigation: auto; }
     * { box-sizing: border-box; margin: 0; }
     html, body { height: 100%; }
-    body { display: flex; flex-direction: column; background: #0f1b1f; color: #d5dcdb; font: 1.125rem/1.55 "EB Garamond", Garamond, Georgia, serif; overflow: hidden; }
-    .bar { flex: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 2.5rem; padding: 0 1rem; background: #16262a; font-size: 1rem; }
-    a, button.plain { color: #d5dcdb; text-decoration: none; background: none; border: 0; padding: .35rem 0; font: inherit; cursor: pointer; }
+    body { display: flex; flex-direction: column; background: #0b1719; color: var(--light); font: 1.125rem/1.55 "EB Garamond", Garamond, Georgia, serif; overflow: hidden; }
+    .bar { flex: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 2.5rem; padding: 0 1rem; background: var(--primary); font-size: 1rem; }
+    a, button.plain { color: var(--light); text-decoration: none; background: none; border: 0; padding: .35rem 0; font: inherit; cursor: pointer; }
     a:hover, button.plain:hover { text-decoration: underline; text-underline-offset: .2em; }
-    :focus-visible { outline: 2px solid #9fc3c6; outline-offset: 3px; }
+    :focus-visible { outline: 2px solid var(--secondary); outline-offset: 3px; }
     .stage { position: relative; flex: 1; min-height: 0; }
     canvas { display: block; width: 100%; height: 100%; } canvas:focus-visible { outline: 0; }
-    .door { position: absolute; inset: 0; display: grid; align-items: center; overflow: auto; padding: 1.5rem 1.5rem 1.5rem max(1.5rem, 8vw); background: linear-gradient(90deg, #0f1b1f 22%, rgb(15 27 31 / 0) 62%), #0f1b1f url("../../assets/games/zero-point-sphere.webp") 20vw center / max(100vw, 178vh) auto no-repeat; }
+    .door { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 27rem) minmax(0, 1fr); align-items: center; gap: 2rem; overflow: auto; padding: 1.5rem 1.5rem 1.5rem max(1.5rem, 8vw); background: var(--primary); }
+    .logo { justify-self: center; width: 100%; max-width: 46rem; height: auto; max-height: 76vh; }
+    .logo * { vector-effect: non-scaling-stroke; }
     .card { position: relative; max-width: 27rem; }
     h1 { font-size: 2.6rem; font-weight: 500; line-height: 1.15; margin-bottom: .6rem; }
     .card p + p { margin-top: .7rem; }
-    .small { margin-top: .9rem; color: #b4c0c0; font-size: 1rem; }
-    .start { margin: 1.5rem 0 .2rem; padding: .6rem 1.7rem; border: 1px solid #9fc3c6; border-radius: 3px; background: rgb(22 38 42 / .85); color: #f3f4f2; font: inherit; font-size: 1.2rem; cursor: pointer; }
-    .start:hover { background: #2a5a63; }
-    progress { width: 15rem; max-width: 80%; height: 3px; margin: 2.2rem 0 .2rem; display: block; appearance: none; border: 0; background: #2b3d41; }
-    progress::-webkit-progress-bar { background: #2b3d41; } progress::-webkit-progress-value { background: #9fc3c6; } progress::-moz-progress-bar { background: #9fc3c6; }
-    @media (max-width: 60rem) { .door { padding: 1.5rem; justify-items: center; text-align: center; background: linear-gradient(rgb(15 27 31 / .8), rgb(15 27 31 / .8)), #0f1b1f url("../../assets/games/zero-point-sphere.webp") center / cover; } progress { margin-inline: auto; } }
+    .small { margin-top: .9rem; color: var(--light-muted); font-size: 1rem; }
+    .start { margin: 1.5rem 0 .2rem; padding: .6rem 1.7rem; border: 1px solid var(--secondary); border-radius: 3px; background: none; color: var(--light); font: inherit; font-size: 1.2rem; cursor: pointer; }
+    .start:hover { background: var(--light-faint); }
+    progress { width: 15rem; max-width: 80%; height: 3px; margin: 2.2rem 0 .2rem; display: block; appearance: none; border: 0; background: var(--light-faint); }
+    progress::-webkit-progress-bar { background: var(--light-faint); } progress::-webkit-progress-value { background: var(--secondary); } progress::-moz-progress-bar { background: var(--secondary); }
+    @media (max-width: 60rem) { .door { grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: center; padding: 1.5rem; text-align: center; } .logo { order: -1; max-width: 24rem; max-height: 38vh; } progress { margin-inline: auto; } }
     [hidden] { display: none !important; }
   </style>
 </head>
@@ -48,14 +53,20 @@
         <progress id="progress" max="1" value="0" aria-label="Loading" hidden></progress>
         <p class="small" id="note" role="status">Checking your browser…</p>
       </div>
+      <svg class="logo" viewBox="0 0 560 390" role="img" aria-label="Feynman diagram with time running upwards: an electron sends out a photon, which becomes an electron and a positron. They annihilate into a photon again, and a second electron takes it up and is scattered."><path d="M121.5 286.5L121.4 284.3L121.3 282.2L121.4 280.4L121.7 279.0L122.3 278.0L123.2 277.5L124.3 277.5L125.7 278.0L127.3 278.8L129.1 279.9L130.9 281.1L132.7 282.3L134.5 283.4L136.1 284.2L137.5 284.6L138.6 284.6L139.5 284.1L140.1 283.2L140.4 281.7L140.5 279.9L140.4 277.9L140.3 275.7L140.1 273.5L140.1 271.4L140.2 269.6L140.5 268.2L141.1 267.2L141.9 266.7L143.1 266.7L144.5 267.1L146.1 268.0L147.8 269.0L149.7 270.2L151.5 271.5L153.3 272.5L154.9 273.4L156.3 273.8L157.4 273.8L158.2 273.3L158.8 272.3L159.1 270.9L159.2 269.1L159.2 267.0L159.0 264.8L158.9 262.6L158.9 260.6L159.0 258.8L159.3 257.3L159.8 256.4L160.7 255.9L161.8 255.9L163.2 256.3L164.8 257.1L166.6 258.2L168.4 259.4L170.3 260.6L172.0 261.7L173.6 262.5L175.0 263.0L176.2 263.0L177.0 262.5L177.6 261.5L177.9 260.1L178.0 258.3L177.9 256.2L177.8 254.0L177.7 251.8L177.6 249.7L177.7 247.9L178.0 246.5L178.6 245.5L179.5 245.0L180.6 245.0L182.0 245.5L183.6 246.3L185.4 247.4L187.2 248.6L189.0 249.8L190.8 250.9L192.4 251.7L193.8 252.1L194.9 252.1L195.8 251.6L196.3 250.7L196.7 249.2L196.8 247.4L196.7 245.4L196.6 243.2L196.4 241.0L196.4 238.9L196.5 237.1L196.8 235.7L197.4 234.7L198.2 234.2L199.4 234.2L200.8 234.6L202.4 235.5L204.1 236.5L206.0 237.8L207.8 239.0L209.6 240.0L211.2 240.9L212.6 241.3L213.7 241.3L214.5 240.8L215.1 239.8L215.4 238.4L215.5 236.6L215.5 234.5L215.3 232.3L215.2 230.1L215.2 228.1L215.3 226.3L215.6 224.8L216.1 223.9L217.0 223.4L218.1 223.4L219.5 223.8L221.1 224.6L222.9 225.7L224.7 226.9L226.6 228.1L228.3 229.2L229.9 230.0L231.3 230.5L232.4 230.5L233.3 230.0L233.9 229.0L234.2 227.6L234.3 225.8L234.2 223.7L234.1 221.5" fill="none" stroke="var(--sky)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M438.5 103.5L438.6 105.7L438.7 107.8L438.6 109.6L438.3 111.0L437.7 112.0L436.8 112.5L435.7 112.5L434.3 112.0L432.7 111.2L430.9 110.1L429.1 108.9L427.3 107.7L425.5 106.6L423.9 105.8L422.5 105.4L421.4 105.4L420.5 105.9L419.9 106.8L419.6 108.3L419.5 110.1L419.6 112.1L419.7 114.3L419.9 116.5L419.9 118.6L419.8 120.4L419.5 121.8L418.9 122.8L418.1 123.3L416.9 123.3L415.5 122.9L413.9 122.0L412.2 121.0L410.3 119.8L408.5 118.5L406.7 117.5L405.1 116.6L403.7 116.2L402.6 116.2L401.8 116.7L401.2 117.7L400.9 119.1L400.8 120.9L400.8 123.0L401.0 125.2L401.1 127.4L401.1 129.4L401.0 131.2L400.7 132.7L400.2 133.6L399.3 134.1L398.2 134.1L396.8 133.7L395.2 132.9L393.4 131.8L391.6 130.6L389.7 129.4L388.0 128.3L386.4 127.5L385.0 127.0L383.8 127.0L383.0 127.5L382.4 128.5L382.1 129.9L382.0 131.7L382.1 133.8L382.2 136.0L382.3 138.2L382.4 140.3L382.3 142.1L382.0 143.5L381.4 144.5L380.5 145.0L379.4 145.0L378.0 144.5L376.4 143.7L374.6 142.6L372.8 141.4L371.0 140.2L369.2 139.1L367.6 138.3L366.2 137.9L365.1 137.9L364.2 138.4L363.7 139.3L363.3 140.8L363.2 142.6L363.3 144.6L363.4 146.8L363.6 149.0L363.6 151.1L363.5 152.9L363.2 154.3L362.6 155.3L361.8 155.8L360.6 155.8L359.2 155.4L357.6 154.5L355.9 153.5L354.0 152.2L352.2 151.0L350.4 150.0L348.8 149.1L347.4 148.7L346.3 148.7L345.5 149.2L344.9 150.2L344.6 151.6L344.5 153.4L344.5 155.5L344.7 157.7L344.8 159.9L344.8 161.9L344.7 163.7L344.4 165.2L343.9 166.1L343.0 166.6L341.9 166.6L340.5 166.2L338.9 165.4L337.1 164.3L335.3 163.1L333.4 161.9L331.7 160.8L330.1 160.0L328.7 159.5L327.6 159.5L326.7 160.0L326.1 161.0L325.8 162.4L325.7 164.2L325.8 166.3L325.9 168.5" fill="none" stroke="var(--sky)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M121.5 286.5L85.3 377.0" fill="none" stroke="var(--light)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M106.2 324.8L104.8 338.8L102.2 334.7L97.6 335.9Z" fill="var(--light)"/><path d="M121.5 286.5L12.1 13.0" fill="none" stroke="var(--light)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M64.0 142.8L72.7 153.9L68.0 152.7L65.4 156.8Z" fill="var(--light)"/><path d="M438.5 103.5L547.9 377.0" fill="none" stroke="var(--light)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M490.4 233.3L499.0 244.4L494.4 243.2L491.8 247.3Z" fill="var(--light)"/><path d="M438.5 103.5L474.7 13.0" fill="none" stroke="var(--light)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M459.4 51.3L458.0 65.3L455.4 61.2L450.7 62.4Z" fill="var(--light)"/><circle cx="280" cy="195" r="53.0" fill="none" stroke="var(--secondary)" stroke-width="1.5"/><path d="M313.0 237.1L303.3 247.3L303.8 242.5L299.4 240.5Z" fill="var(--secondary)"/><path d="M247.0 152.9L256.7 142.7L256.2 147.5L260.6 149.5Z" fill="var(--secondary)"/><circle cx="121.5" cy="286.5" r="2.9" fill="var(--light)"/><circle cx="234.1" cy="221.5" r="2.9" fill="var(--light)"/><circle cx="325.9" cy="168.5" r="2.9" fill="var(--light)"/><circle cx="438.5" cy="103.5" r="2.9" fill="var(--light)"/></svg>
     </div>
   </main>
   <script>
+    (tide => { tide(); setInterval(tide, 1000); })(() => {          // the same slow change of color as on the rest of the site
+      document.documentElement.style.setProperty('--tide', -(Date.now() / 1000 % 120) + 's');
+      document.querySelector('meta[name=theme-color]').content = getComputedStyle(document.querySelector('.bar')).backgroundColor;
+    });
     const at = id => document.getElementById(id), version = '1';
     const say = text => { at('note').textContent = text; };
     const stop = text => { at('start').hidden = at('progress').hidden = true; at('door').hidden = false; say(text); };
 
     (async () => {
+      if (location.protocol === 'file:') return stop('The game runs on the website, but not when this page is opened as a file on your computer.');
       if (!matchMedia('(any-pointer: fine)').matches) return stop('The game needs a mouse and a keyboard, so please open this page on a computer.');
       let chip = null; try { chip = await navigator.gpu?.requestAdapter(); } catch { }
       if (!chip) return stop('The game simulates quantum fields on your graphics chip, and this browser does not allow that yet (it needs WebGPU). A recent Chrome, Edge or Safari on a computer will work.');
