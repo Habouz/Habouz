@@ -1,172 +1,67 @@
 <!doctype html>
-<html lang="en" data-theme="galactic">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Projects · Hassan Bouz</title>
   <meta name="description" content="Projects by Hassan Bouz in quantum computing, mathematics and machine learning.">
+  <meta name="theme-color" content="#f8f4e9">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <script>(function(){var d=document.documentElement,t;d.classList.add('js');try{t=localStorage.getItem('theme')}catch(e){}d.setAttribute('data-theme',t==='quantum'?'quantum':'galactic')})();</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
-  <link rel="stylesheet" href="assets/site.css?v=2026-11-16.4">
-  <script src="assets/app.js?v=2026-11-16.4" defer></script>
-  <script src="assets/hero.js?v=2026-11-16.4" defer></script>
+  <link rel="preload" href="assets/fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css?v=2027-01-01.2">
 </head>
-<body style='--sec: "1"'>
-  <a class="skip" href="#main">Skip to content</a>
+<body>
+  <nav class="stripe" aria-label="Main">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="projects.html" aria-current="page">Projects</a></li>
+      <li><a href="publications.html">Papers</a></li>
+    </ul>
+  </nav>
 
-  <header class="site-header">
-    <nav class="wrap nav" aria-label="Main">
-      <a class="brand" href="index.html">
-        <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><g transform="rotate(-22 16 16)"><path class="ring" d="M3 16 A13 4.2 0 0 1 29 16" opacity=".5"/><circle cx="16" cy="16" r="7" style="fill:var(--bg)"/><path class="ring" d="M3 16 A13 4.2 0 0 0 29 16"/></g></svg>
-        <span>Hassan Bouz</span>
-      </a>
-      <div class="nav-right">
-        <ul class="nav-list" id="nav-list">
-          <li><a class="nav-link" href="projects.html" aria-current="page">Projects</a></li>
-          <li><a class="nav-link" href="publications.html">Publications</a></li>
-          <li><a class="nav-link" href="cv.html">CV</a></li>
-          <li><a class="nav-link" href="#contact">Contact</a></li>
-        </ul>
-        <div class="theme-switch" role="group" aria-label="Color theme">
-          <button type="button" data-theme-set="galactic" aria-pressed="true" title="Galactic theme">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l1.9 6.2 6.1 2.3-6.1 2.3L12 19.5l-1.9-6.2L4 11l6.1-2.3z"/><circle cx="19" cy="4.5" r="1.3"/><circle cx="5" cy="19" r="1"/></svg>
-            <span class="label">Galactic</span>
-          </button>
-          <button type="button" data-theme-set="quantum" aria-pressed="false" title="Quantum theme">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>
-            <span class="label">Quantum</span>
-          </button>
-        </div>
-        <button class="icon-btn menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-list">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
-        </button>
-      </div>
-    </nav>
-  </header>
+  <main>
+    <h1>Projects</h1>
 
-  <main id="main" class="wrap">
-    <header class="page-head">
-      <p class="eyebrow">Contents · 01</p>
-      <h1><span class="sec-n">1</span>Projects</h1>
-      <div class="page-lead">
-        <span class="label">Summary</span>
-        <p>Explorations in quantum computing, mathematics and machine learning. Code is linked wherever it’s public.</p>
-      </div>
-    </header>
+    <article class="entry" id="qcebm">
+      <h2>Quantum Circuit Energy Born Machines</h2>
+      <p class="soft">CERN Quantum Technology Initiative, with Dr.&nbsp;Michele Grossi, 2026</p>
+      <p>A training algorithm that associates an energy to a quantum circuit, so that minimizing the energy yields the trained circuit. The training loss has a closed analytic form, which reduces its cost from <i>O</i>(2<sup><i>n</i></sup>) to <i>O</i>(<i>n</i><sup><i>k</i>+1</sup>) for <i>k</i>-body Ising couplings.</p>
+      <p>I implemented the method as a Python library that runs on several simulator backends and on IBM Quantum hardware. It scales generative training to 100 qubits, a regime closed to state-vector methods, and samples legible handwritten digits at 6 ms per sample. A paper is in preparation.</p>
+      <figure>
+        <video controls muted playsinline preload="none" poster="assets/media/circuit-training-poster.jpg" aria-label="Animation of a parameterized quantum circuit being trained until its output distribution matches the target">
+          <source src="assets/media/circuit-training.mp4" type="video/mp4">
+        </video>
+        <figcaption>Training a parameterized circuit: the rotation angles are optimized until the output distribution matches the target.</figcaption>
+      </figure>
+    </article>
 
-    <div class="filters" role="search">
-      <label class="sr-only" for="search">Search projects</label>
-      <input id="search" class="search" type="search" placeholder="Search by title, method or tool…  ( / )" autocomplete="off">
-      <button class="filter-btn" type="button" data-tag="quantum" aria-pressed="false">Quantum</button>
-      <button class="filter-btn" type="button" data-tag="ml" aria-pressed="false">ML</button>
-      <button class="filter-btn" type="button" data-tag="algorithms" aria-pressed="false">Algorithms</button>
-      <button class="filter-clear" type="button" id="clearFilters" hidden>Clear</button>
-    </div>
-    <p class="result-count" id="resultCount" aria-live="polite">4 projects</p>
+    <article class="entry" id="peaked-circuits">
+      <h2>Peaked Circuit Sampling</h2>
+      <p class="soft">QuanTech Workshop, ETH Zurich, team of four, with Dr.&nbsp;Yuxuan Zhang, 2026&nbsp;–&nbsp;2027</p>
+      <p>Verifiable, hardware-aware benchmarks for quantum advantage. We design peaked-circuit families under realistic gate-set, connectivity and noise constraints, then stress-test them against classical spoofing attacks: light-cone methods, greedy peak search and PEPS tensor-network contraction.</p>
+    </article>
 
-    <ol class="entries" data-filter-list>
-      <li class="entry featured" id="qcebm" data-tags="quantum ml" data-keywords="qcbm born machine energy based model qiskit ibm quantum mnist 100 qubits cern generative ising parameterized circuit training video">
-        <div class="entry-meta"><span class="kind">Featured</span>Feb 2026 –<br>present<br><span class="status">private</span></div>
-        <div>
-          <h2>Quantum Circuit Energy Born Machines</h2>
-          <p class="byline">CERN Quantum Technology Initiative · with Dr. Michele Grossi</p>
-          <ul class="points">
-            <li>Developed a novel training algorithm that associates an energy to a circuit.</li>
-            <li>Derived an optimization engine that trains with the cost from O(2<sup>n</sup>) to O(n<sup>k+1</sup>) for k-body Ising couplings, with qubit-independent overhead.</li>
-            <li>Implemented the method as a reusable Python library (preprocessing, training, sampling) over multiple simulator backends and IBM Quantum hardware.</li>
-            <li>Used it to scale generative training to 100 qubits, a regime closed to state-vector methods, sampling legible handwritten digits at 6 ms per sample.</li>
-          </ul>
-          <ul class="tags"><li class="tag">quantum machine learning</li><li class="tag">Qiskit</li><li class="tag">circuit design &amp; transpilation</li><li class="tag">job orchestration</li></ul>
-          <figure class="figure">
-            <video muted loop playsinline controls preload="metadata" poster="assets/media/circuit-training-poster.jpg" data-autoplay-visible aria-label="Animation of a parameterized quantum circuit being trained: its output distribution converges to the target">
-              <source src="assets/media/circuit-training.mp4" type="video/mp4">
-            </video>
-            <figcaption><b>Fig. 1</b>Training a parameterized circuit: rotation angles are optimized until the output distribution matches the target (0:26).</figcaption>
-          </figure>
-          <div class="actions">
-            <a class="btn btn-sm" href="publications.html">Paper in preparation</a>
-            <span class="btn btn-sm" aria-disabled="true">Code is private</span>
-          </div>
-        </div>
-      </li>
+    <article class="entry" id="autoencoder">
+      <h2>Dynamic Structure Autoencoder</h2>
+      <p class="soft">Capstone project, American University of Beirut, with Dr.&nbsp;Sara Najem, 2025</p>
+      <p>A neural network that prunes and reshapes itself during training. A path-integral formulation of entropy, added to the loss, pushes the model toward a bottleneck structure. Implemented in PyTorch and NumPy, and tested on CIFAR-10 and MNIST.</p>
+      <p><a href="https://github.com/Habouz/Hypercoder">Code on GitHub</a></p>
+    </article>
 
-      <li class="entry" id="peaked-circuits" data-tags="quantum" data-keywords="peaked circuit sampling quantum advantage benchmark spoofing light-cone peps tensor network quantech workshop">
-        <div class="entry-meta"><span class="kind">Ongoing</span>2026</div>
-        <div>
-          <h2>Peaked Circuit Sampling</h2>
-          <p class="byline">QuanTech Workshop, ETH Zurich · four-person team</p>
-          <p class="desc">
-            Verifiable, hardware-aware benchmarks for quantum advantage. We design peaked-circuit families under realistic
-            gate-set, connectivity and noise constraints, then stress-test them against classical spoofing attacks:
-            light-cone methods, greedy peak search and PEPS tensor-network contraction.
-          </p>
-          <ul class="tags"><li class="tag">quantum advantage</li><li class="tag">tensor networks</li><li class="tag">benchmarking</li></ul>
-        </div>
-      </li>
+    <article class="entry" id="graph-coloring">
+      <h2>Graph coloring via Markov chains</h2>
+      <p class="soft">2024</p>
+      <p>An implementation and visualization of a Markov chain Monte Carlo method that samples colorings of a graph and estimates how many there are, in polynomial time, with an analysis of how fast the chain converges.</p>
+      <figure>
+        <video controls playsinline preload="none" poster="assets/media/graph-coloring-poster.jpg" aria-label="Video walkthrough of the graph-coloring sampler">
+          <source src="graph-coloring-demo.mp4" type="video/mp4">
+        </video>
+        <figcaption>Walkthrough of the sampler and its convergence analysis, made with Manim.</figcaption>
+      </figure>
+      <p><a href="https://doi.org/10.1002/rsa.3240070205">The paper it is based on</a></p>
+    </article>
 
-      <li class="entry" id="autoencoder" data-tags="ml" data-keywords="autoencoder pytorch numpy sparse entropy pruning path integral cifar10 mnist hypercoder">
-        <div class="entry-meta"><span class="kind">Project</span>2025<br><span class="status public">public</span></div>
-        <div>
-          <h2>Dynamic Structure Autoencoder</h2>
-          <p class="desc">
-            A self-adjusting neural network that prunes and reshapes itself during training. A path-integral
-            formulation of entropy, added to the loss, pushes the model toward a bottleneck structure.
-            Tested on CIFAR-10 and MNIST; implemented in PyTorch and NumPy.
-          </p>
-          <ul class="tags"><li class="tag">machine learning</li><li class="tag">PyTorch</li><li class="tag">optimization</li></ul>
-          <div class="actions">
-            <a class="btn btn-sm" href="https://github.com/Habouz/Hypercoder" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.24c0 4.5 2.87 8.32 6.84 9.67.5.09.66-.22.66-.48v-1.68c-2.78.61-3.37-1.37-3.37-1.37-.45-1.17-1.1-1.49-1.1-1.49-.9-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.7 0 0 .84-.27 2.75 1.05a9.38 9.38 0 0 1 5 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.44.1 2.7.64.72 1.03 1.63 1.03 2.75 0 3.95-2.34 4.82-4.57 5.08.36.31.68.92.68 1.86v2.76c0 .26.16.57.67.48A10.25 10.25 0 0 0 22 12.24C22 6.58 17.52 2 12 2Z"/></svg>
-              GitHub repository
-            </a>
-          </div>
-        </div>
-      </li>
-
-      <li class="entry" id="graph-coloring" data-tags="algorithms" data-keywords="graph coloring markov chain monte carlo mcmc sampling counting polynomial manim numpy matplotlib convergence">
-        <div class="entry-meta"><span class="kind">Project</span>2024<br><span class="status">private</span></div>
-        <div>
-          <h2>Graph-coloring via Markov chains</h2>
-          <p class="desc">
-            An algorithm and visualization of a Markov chain Monte Carlo method that samples colorings of a graph
-            and estimates how many there are, in polynomial time. Includes an analysis of how fast the chain converges.
-            Video and code written in Python with Manim, NumPy and Matplotlib.
-          </p>
-          <ul class="tags"><li class="tag">algorithms</li><li class="tag">MCMC</li><li class="tag">Python</li></ul>
-          <figure class="figure">
-            <video controls playsinline preload="none" poster="assets/media/graph-coloring-poster.jpg">
-              <source src="graph-coloring-demo.mp4" type="video/mp4">
-            </video>
-            <figcaption><b>Fig. 2</b>Video walkthrough of the sampler and its convergence analysis (2:52).</figcaption>
-          </figure>
-          <div class="actions">
-            <a class="btn btn-sm" href="https://doi.org/10.1002/rsa.3240070205" target="_blank" rel="noopener">Paper it’s based on ↗</a>
-            <span class="btn btn-sm" aria-disabled="true">Code is private</span>
-          </div>
-        </div>
-      </li>
-    </ol>
-    <p class="empty" id="empty" hidden>No projects match that search.</p>
+    <footer>Hassan Bouz, <a href="mailto:helbouz@ethz.ch">helbouz@ethz.ch</a></footer>
   </main>
-
-  <footer class="site-footer" id="contact">
-    <div class="wrap">
-      <div class="correspondence">
-        <span class="label">Correspondence</span>
-        <a href="mailto:helbouz@ethz.ch">helbouz@ethz.ch</a>
-      </div>
-      <div class="footer-inner">
-        <p>© <span data-year>2026</span> Hassan Bouz · Zürich</p>
-        <ul class="footer-links">
-          <li><a href="https://github.com/Habouz" target="_blank" rel="noopener">GitHub</a></li>
-          <li><a href="https://scholar.google.com/citations?user=LHx0P_kAAAAJ" target="_blank" rel="noopener">Google Scholar</a></li>
-          <li><a href="https://linkedin.com/in/hassan-el-bouz-444895177/" target="_blank" rel="noopener">LinkedIn</a></li>
-        </ul>
-      </div>
-    </div>
-  </footer>
 </body>
 </html>
