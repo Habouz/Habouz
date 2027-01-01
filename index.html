@@ -5,111 +5,121 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hassan Bouz</title>
   <meta name="description" content="Hassan Bouz, Quantum Engineering student at ETH Zurich working on quantum information, quantum algorithms and fundamental physics.">
-  <meta name="theme-color" content="#f8f4e9">
+  <meta name="theme-color" content="#16262a">
   <meta property="og:title" content="Hassan Bouz">
   <meta property="og:description" content="Quantum Engineering, ETH Zurich. Quantum information, quantum algorithms and fundamental physics.">
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/site.css?v=2027-01-01.2">
+  <link rel="stylesheet" href="assets/site.css?v=2027-01-01.9">
 </head>
-<body>
-  <nav class="stripe" aria-label="Main">
-    <ul>
-      <li><a href="index.html" aria-current="page">Home</a></li>
-      <li><a href="projects.html">Projects</a></li>
-      <li><a href="publications.html">Papers</a></li>
-    </ul>
-  </nav>
+<body class="home">
+  <a class="skip" href="#main">Skip to content</a>
 
-  <main>
-    <h1>Hassan Bouz</h1>
-
-    <p>I am an M.Sc. student in Quantum Engineering at ETH Zurich, working on quantum information and fundamental physics, from quantum algorithms to information in field theory and gravity. I also have experience in machine learning and quantum machine learning. Most recently, I was a research intern at CERN, training quantum circuits.</p>
-    <p>My interests include relativistic quantum information and black-hole information, the classical simulability of quantum circuits, quantum channels, and quantum error correction.</p>
-
-    <ul class="links">
-      <li><a href="mailto:helbouz@ethz.ch">helbouz@ethz.ch</a></li>
-      <li><a href="CV.pdf">CV (PDF)</a></li>
-      <li><a href="https://scholar.google.com/citations?user=LHx0P_kAAAAJ">Google Scholar</a></li>
+  <div class="side">
+    <p class="side-name">Hassan Bouz <span>ETH Zurich</span></p>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="publications.html">Papers</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="games.html">Games</a></li>
+        <li><a href="puzzles.html">Puzzles</a></li>
+      </ul>
+    </nav>
+    <ul class="elsewhere">
+      <li><a href="CV.pdf">CV</a></li>
+      <li><a href="mailto:helbouz@ethz.ch">Email</a></li>
+      <li><a href="https://scholar.google.com/citations?user=LHx0P_kAAAAJ">Scholar</a></li>
       <li><a href="https://github.com/Habouz">GitHub</a></li>
       <li><a href="https://linkedin.com/in/hassan-el-bouz-444895177/">LinkedIn</a></li>
     </ul>
+  </div>
 
-    <h2>Research</h2>
-    <ul class="rows">
-      <li>
-        <p class="when">Jan – Jul 2027</p>
-        <div>
-          <h3>Master’s thesis (planned), Institute for Theoretical Studies, ETH Zurich</h3>
-          <p class="soft">How relativistic transformations affect quantum information, starting from the Lorentz non-invariance of reduced spin entropy. Prospective supervisor: Dr.&nbsp;Barbara Šoda.</p>
-        </div>
-      </li>
-      <li>
-        <p class="when">Aug 2026 – Jan 2027</p>
-        <div>
+  <div class="page">
+    <header class="banner">
+      <h1>Hassan Bouz</h1>
+      <p>Quantum information and fundamental physics</p>
+      <img src="assets/media/quantum-walk.webp" width="2400" height="640" alt="">
+    </header>
+
+    <main id="main">
+      <p>I am an M.Sc. student in Quantum Engineering at ETH Zurich, working on quantum information and fundamental physics, from quantum algorithms to information in field theory and gravity. I also have experience in machine learning and quantum machine learning. Most recently, I was a research intern at CERN, training quantum circuits.</p>
+      <p>My interests include relativistic quantum information and black-hole information, the classical simulability of quantum circuits, quantum channels, and quantum error correction. Outside of research, I sometimes make games, and I enjoy a good puzzle.</p>
+
+      <h2>Latest research</h2>
+      <ul class="rows">
+        <li>
+          <h3>Master’s thesis (planned), ETH Zurich</h3>
+          <span class="date">Jan – Jul 2027</span>
+          <p>How relativistic transformations affect quantum information.</p>
+        </li>
+        <li>
           <h3>QuanTech Workshop, ETH Zurich</h3>
-          <p class="soft">Peaked circuit sampling in a team of four, supervised by Dr.&nbsp;Yuxuan Zhang.</p>
-        </div>
-      </li>
-      <li>
-        <p class="when">Feb – Aug 2026</p>
-        <div>
+          <span class="date">Aug 2026 – Jan 2027</span>
+          <p>Peaked circuits as verifiable benchmarks for quantum advantage.</p>
+        </li>
+        <li>
           <h3>Research intern, CERN Quantum Technology Initiative</h3>
-          <p class="soft">Semester project on training quantum circuits, supervised by Dr.&nbsp;Michele Grossi. Graded 6.00 / 6.00.</p>
-        </div>
-      </li>
-      <li>
-        <p class="when">Jan – Jun 2025</p>
-        <div>
-          <h3>Capstone project, American University of Beirut</h3>
-          <p class="soft">A neural network that prunes itself during training, supervised by Dr.&nbsp;Sara Najem.</p>
-        </div>
-      </li>
-      <li>
-        <p class="when">Nov 2024 – Jul 2025</p>
-        <div>
-          <h3>Distributed quantum systems, American University of Beirut</h3>
-          <p class="soft">Proved sufficient conditions for deterministic two-qubit gate teleportation between separated processors.</p>
-        </div>
-      </li>
-    </ul>
+          <span class="date">Feb – Aug 2026</span>
+          <p>A training algorithm for quantum circuits that scales to 100 qubits.</p>
+        </li>
+      </ul>
+      <p class="more"><a href="research.html">All research</a></p>
 
-    <h2>Education</h2>
-    <ul class="rows">
-      <li>
-        <p class="when">2025 – 2027</p>
-        <div>
+      <h2>Education</h2>
+      <ul class="rows">
+        <li>
           <h3>M.Sc. Quantum Engineering, ETH Zurich</h3>
-          <p class="soft">Weighted average 5.84 / 6.00. Expected 2027.</p>
-        </div>
-      </li>
-      <li>
-        <p class="when">2022 – 2025</p>
-        <div>
+          <span class="date">2025 – 2027 (expected)</span>
+          <p>Weighted average 5.84 / 6.00.</p>
+        </li>
+        <li>
           <h3>B.S. Physics and B.S. Mathematics, American University of Beirut</h3>
-          <p class="soft">GPA 4.22 / 4.30, High Distinction. Ranked first in Mathematics and in Physics. Muhanna Foundation Award in Mathematics, Teddy Christidis Award in Physics, Dr.&nbsp;Mohammad Chatah Excellence Award.</p>
-        </div>
-      </li>
-    </ul>
+          <span class="date">2022 – 2025</span>
+          <p>GPA 4.22 / 4.30, High Distinction. Ranked first in Mathematics and in Physics. Muhanna Foundation Award in Mathematics, Teddy Christidis Award in Physics, Dr.&nbsp;Mohammad Chatah Excellence Award.</p>
+        </li>
+      </ul>
 
-    <h2>Teaching</h2>
-    <ul class="rows">
-      <li>
-        <p class="when">Since Sep 2026</p>
-        <div>
+      <h2>Teaching</h2>
+      <ul class="rows">
+        <li>
           <h3>Teaching assistant, Machine Learning and AI, ETH Zurich</h3>
-          <p class="soft">Projects that teach MAS students to integrate AI agents into their business workflows.</p>
-        </div>
-      </li>
-      <li>
-        <p class="when">Jan 2024 – Jun 2025</p>
-        <div>
+          <span class="date">Since Sep 2026</span>
+          <p>Projects that teach MAS students to integrate AI agents into their business workflows.</p>
+        </li>
+        <li>
           <h3>Mathematics tutor, American University of Beirut</h3>
-          <p class="soft">Appointed by the Chair of the Mathematics Department.</p>
-        </div>
-      </li>
-    </ul>
-  </main>
+          <span class="date">Jan 2024 – Jun 2025</span>
+          <p>Appointed by the Chair of the Mathematics Department.</p>
+        </li>
+      </ul>
+
+      <h2>Outside research</h2>
+      <div class="pair">
+        <a href="games.html">
+          <img src="assets/games/zero-point.webp" width="1400" height="788" loading="lazy" alt="A glass cube filled with trembling blue and violet quantum fields">
+          <h3>Zero Point</h3>
+          <p>A game about quantum fields that I made. You can play it here, in the browser.</p>
+        </a>
+        <a href="puzzles.html#rope">
+          <svg viewBox="0 0 320 180" role="img" aria-label="Two rockets joined by a thread">
+            <rect width="320" height="180" fill="#16262a"/>
+            <path d="M112 90H206" stroke="#d5dcdb" stroke-width="1.2"/>
+            <g fill="none" stroke="#d5dcdb" stroke-width="1.8" stroke-linejoin="round"><path d="M58 78h36q12 3 18 12q-6 9-18 12H58l-8 9V69z"/><path d="M214 78h36q12 3 18 12q-6 9-18 12h-36l-8 9V69z"/></g>
+            <path d="M42 82H28M42 90H18M42 98H28M198 82h-10M198 98h-10" stroke="#93a1a1" stroke-width="1.2"/>
+          </svg>
+          <h3>A thread between two ships</h3>
+          <p>Two ships, one thread, the same acceleration. Does it break?</p>
+        </a>
+      </div>
+    </main>
+
+    <footer>
+      <p>The mountains in the banner are simulated quantum walks: position runs across, time runs down.</p>
+      <p>helbouz@ethz.ch</p>
+    </footer>
+  </div>
 </body>
 </html>

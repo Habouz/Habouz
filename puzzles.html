@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Puzzles · Hassan Bouz</title>
+  <meta name="description" content="A few puzzles from physics and mathematics, with hints and answers.">
+  <meta name="theme-color" content="#16262a">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css?v=2027-01-01.9">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="side">
+    <p class="side-name">Hassan Bouz <span>ETH Zurich</span></p>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="publications.html">Papers</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="games.html">Games</a></li>
+        <li><a href="puzzles.html" aria-current="page">Puzzles</a></li>
+      </ul>
+    </nav>
+    <ul class="elsewhere">
+      <li><a href="CV.pdf">CV</a></li>
+      <li><a href="mailto:helbouz@ethz.ch">Email</a></li>
+      <li><a href="https://scholar.google.com/citations?user=LHx0P_kAAAAJ">Scholar</a></li>
+      <li><a href="https://github.com/Habouz">GitHub</a></li>
+      <li><a href="https://linkedin.com/in/hassan-el-bouz-444895177/">LinkedIn</a></li>
+    </ul>
+  </div>
+
+  <div class="page">
+    <header class="banner">
+      <h1>Puzzles</h1>
+      <p>Classics worth an evening. Try them before you open the answer.</p>
+      <img src="assets/media/quantum-walk.webp" width="2400" height="640" alt="">
+    </header>
+
+    <main id="main">
+      <article class="puzzle" id="rope">
+        <p class="topic">Relativity</p>
+        <h2>A thread between two ships</h2>
+        <p>Two identical spaceships are at rest, one behind the other, joined by a thin thread that is just long enough. At the same moment on the ground’s clocks, both start their engines, and from then on they follow exactly the same acceleration program.</p>
+        <p>Seen from the ground, the distance between the ships never changes. Does the thread break?</p>
+        <details>
+          <summary>Hint</summary>
+          <p>From the ground, how long is a moving thread that is not being stretched?</p>
+        </details>
+        <details>
+          <summary>Answer</summary>
+          <p>Yes, it breaks. A moving thread of natural length <i>L</i> would measure only <i>L</i>/<i>γ</i> from the ground, but the gap between the ships stays <i>L</i>. To span it, the thread has to be stretched by a factor <i>γ</i>, which keeps growing until it snaps.</p>
+          <p>The crew agrees for a different reason: in their frame the front ship is ahead in its program, so the ships drift apart. John Bell, who made the puzzle famous, recalled that the consensus in CERN’s theory division was at first that the thread would not break.</p>
+        </details>
+      </article>
+
+      <article class="puzzle" id="three-players">
+        <p class="topic">Quantum information</p>
+        <h2>Three players, no talking</h2>
+        <p>Three players sit in separate rooms. Each receives a card with a 0 or a 1, and they are told that the number of 1s is even: 000, 011, 101 or 110, equally likely. Without communicating, each must answer 0 or 1.</p>
+        <p>If all the cards are 0, they win when the sum of their answers is even. Otherwise, they win when the sum is odd. How often can they win?</p>
+        <details>
+          <summary>Hint</summary>
+          <p>Write down the four winning conditions for a fixed strategy, and add them up.</p>
+        </details>
+        <details>
+          <summary>Answer</summary>
+          <p>With any fixed strategy, at most 3 times out of 4. Call the answers <i>a</i><sub>0</sub>, <i>a</i><sub>1</sub> and so on. Adding the four winning conditions, every answer appears twice, so the left side is even. The right side is 0 + 1 + 1 + 1, which is odd. They cannot all hold. Always answering 1 wins three of the four, and shared randomness does not help.</p>
+          <p>With quantum mechanics, always. The players share the state (|000⟩ + |111⟩)/√2, and each measures <i>X</i> on a 0 and <i>Y</i> on a 1. The product of the outcomes is +1 for <i>XXX</i> and −1 for <i>XYY</i>, <i>YXY</i> and <i>YYX</i>, which is exactly what the game asks for.</p>
+        </details>
+      </article>
+
+      <article class="puzzle" id="bomb">
+        <p class="topic">Quantum mechanics</p>
+        <h2>Is the bomb live?</h2>
+        <p>You have a pile of bombs. A live one explodes as soon as its sensor absorbs a single photon. A dud has no sensor, and light passes straight through it.</p>
+        <p>Using only light, can you find a bomb that is certainly live, without setting it off?</p>
+        <details>
+          <summary>Hint</summary>
+          <p>Put the bomb in one arm of an interferometer that is tuned so that one of its two detectors never clicks.</p>
+        </details>
+        <details>
+          <summary>Answer</summary>
+          <p>Yes. With a dud, both paths interfere and the dark detector never clicks. A live bomb measures which path the photon took, and that destroys the interference. Half of the time it explodes. A quarter of the time the bright detector clicks and you learn nothing. But a quarter of the time the dark detector clicks, and then the bomb is certainly live, although it never absorbed a photon.</p>
+          <p>This is the Elitzur–Vaidman bomb tester. With many weak passes instead of one, the chance of an explosion can be made as small as you like.</p>
+        </details>
+      </article>
+
+      <article class="puzzle" id="prisoners">
+        <p class="topic">Mathematics</p>
+        <h2>A hundred prisoners</h2>
+        <p>A room has 100 closed drawers, holding the numbers 1 to 100 in random order, one in each. A hundred prisoners, also numbered, enter one at a time. Each may open 50 drawers and must leave the room as it was. They can agree on a plan beforehand, but may not communicate afterwards.</p>
+        <p>If every prisoner finds their own number, they all go free. If each opens drawers at random, the chance is 1 in 2<sup>100</sup>. Can they do better than 30%?</p>
+        <details>
+          <summary>Hint</summary>
+          <p>A number in a drawer can tell you which drawer to open next.</p>
+        </details>
+        <details>
+          <summary>Answer</summary>
+          <p>Each prisoner first opens the drawer with their own number, then the drawer with the number found inside, and so on. This follows a cycle of the permutation, and it leads back to their own number. Everybody succeeds exactly when no cycle is longer than 50.</p>
+          <p>A random permutation of 100 has a cycle of length <i>k</i> &gt; 50 with probability 1/<i>k</i>, and it can have at most one. So they win with probability 1 − (1/51 + 1/52 + … + 1/100), which is about 31%.</p>
+        </details>
+      </article>
+    </main>
+
+    <footer>
+      <p>helbouz@ethz.ch</p>
+    </footer>
+  </div>
+</body>
+</html>

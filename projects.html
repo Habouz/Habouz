@@ -4,64 +4,81 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Projects · Hassan Bouz</title>
-  <meta name="description" content="Projects by Hassan Bouz in quantum computing, mathematics and machine learning.">
-  <meta name="theme-color" content="#f8f4e9">
+  <meta name="description" content="Side projects by Hassan Bouz.">
+  <meta name="theme-color" content="#16262a">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/site.css?v=2027-01-01.2">
+  <link rel="stylesheet" href="assets/site.css?v=2027-01-01.9">
 </head>
 <body>
-  <nav class="stripe" aria-label="Main">
-    <ul>
-      <li><a href="index.html">Home</a></li>
-      <li><a href="projects.html" aria-current="page">Projects</a></li>
-      <li><a href="publications.html">Papers</a></li>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="side">
+    <p class="side-name">Hassan Bouz <span>ETH Zurich</span></p>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="publications.html">Papers</a></li>
+        <li><a href="projects.html" aria-current="page">Projects</a></li>
+        <li><a href="games.html">Games</a></li>
+        <li><a href="puzzles.html">Puzzles</a></li>
+      </ul>
+    </nav>
+    <ul class="elsewhere">
+      <li><a href="CV.pdf">CV</a></li>
+      <li><a href="mailto:helbouz@ethz.ch">Email</a></li>
+      <li><a href="https://scholar.google.com/citations?user=LHx0P_kAAAAJ">Scholar</a></li>
+      <li><a href="https://github.com/Habouz">GitHub</a></li>
+      <li><a href="https://linkedin.com/in/hassan-el-bouz-444895177/">LinkedIn</a></li>
     </ul>
-  </nav>
+  </div>
 
-  <main>
-    <h1>Projects</h1>
+  <div class="page">
+    <header class="banner">
+      <h1>Projects</h1>
+      <p>Things built on the side</p>
+      <img src="assets/media/quantum-walk.webp" width="2400" height="640" alt="">
+    </header>
 
-    <article class="entry" id="qcebm">
-      <h2>Quantum Circuit Energy Born Machines</h2>
-      <p class="soft">CERN Quantum Technology Initiative, with Dr.&nbsp;Michele Grossi, 2026</p>
-      <p>A training algorithm that associates an energy to a quantum circuit, so that minimizing the energy yields the trained circuit. The training loss has a closed analytic form, which reduces its cost from <i>O</i>(2<sup><i>n</i></sup>) to <i>O</i>(<i>n</i><sup><i>k</i>+1</sup>) for <i>k</i>-body Ising couplings.</p>
-      <p>I implemented the method as a Python library that runs on several simulator backends and on IBM Quantum hardware. It scales generative training to 100 qubits, a regime closed to state-vector methods, and samples legible handwritten digits at 6 ms per sample. A paper is in preparation.</p>
-      <figure>
-        <video controls muted playsinline preload="none" poster="assets/media/circuit-training-poster.jpg" aria-label="Animation of a parameterized quantum circuit being trained until its output distribution matches the target">
-          <source src="assets/media/circuit-training.mp4" type="video/mp4">
-        </video>
-        <figcaption>Training a parameterized circuit: the rotation angles are optimized until the output distribution matches the target.</figcaption>
-      </figure>
-    </article>
+    <main id="main" class="wide">
+      <article class="project" id="cat-qubits">
+        <div>
+          <h2>Calibrating a Cat Qubit with Reinforcement Learning</h2>
+          <p>A reinforcement-learning agent that learns to tune the stabilization of a simulated cat qubit while the hardware drifts, aiming for long logical lifetimes and a chosen noise bias. Written with Dynamiqs and PyTorch.</p>
+        </div>
+        <div class="facts">
+          <ul>
+            <li>ETH Quantum Hackathon, May 2026</li>
+            <li>Team The ProtoQol</li>
+            <li><a href="https://github.com/Habouz/ETH-QuantumHackathon-2026-TheProtoQol">Code on GitHub</a></li>
+          </ul>
+        </div>
+      </article>
 
-    <article class="entry" id="peaked-circuits">
-      <h2>Peaked Circuit Sampling</h2>
-      <p class="soft">QuanTech Workshop, ETH Zurich, team of four, with Dr.&nbsp;Yuxuan Zhang, 2026&nbsp;–&nbsp;2027</p>
-      <p>Verifiable, hardware-aware benchmarks for quantum advantage. We design peaked-circuit families under realistic gate-set, connectivity and noise constraints, then stress-test them against classical spoofing attacks: light-cone methods, greedy peak search and PEPS tensor-network contraction.</p>
-    </article>
+      <article class="project" id="graph-coloring">
+        <div>
+          <h2>Graph Coloring via Markov Chains</h2>
+          <p>An implementation and visualization of a Markov chain Monte Carlo method that samples colorings of a graph and estimates how many there are, in polynomial time, with an analysis of how fast the chain converges.</p>
+        </div>
+        <div class="facts">
+          <figure>
+            <video controls playsinline preload="none" poster="assets/media/graph-coloring-poster.jpg" aria-label="Video walkthrough of the graph-coloring sampler">
+              <source src="graph-coloring-demo.mp4" type="video/mp4">
+            </video>
+            <figcaption>A walkthrough of the sampler and its convergence.</figcaption>
+          </figure>
+          <ul>
+            <li>2024</li>
+            <li><a href="https://doi.org/10.1002/rsa.3240070205">The paper it is based on</a></li>
+          </ul>
+        </div>
+      </article>
+    </main>
 
-    <article class="entry" id="autoencoder">
-      <h2>Dynamic Structure Autoencoder</h2>
-      <p class="soft">Capstone project, American University of Beirut, with Dr.&nbsp;Sara Najem, 2025</p>
-      <p>A neural network that prunes and reshapes itself during training. A path-integral formulation of entropy, added to the loss, pushes the model toward a bottleneck structure. Implemented in PyTorch and NumPy, and tested on CIFAR-10 and MNIST.</p>
-      <p><a href="https://github.com/Habouz/Hypercoder">Code on GitHub</a></p>
-    </article>
-
-    <article class="entry" id="graph-coloring">
-      <h2>Graph coloring via Markov chains</h2>
-      <p class="soft">2024</p>
-      <p>An implementation and visualization of a Markov chain Monte Carlo method that samples colorings of a graph and estimates how many there are, in polynomial time, with an analysis of how fast the chain converges.</p>
-      <figure>
-        <video controls playsinline preload="none" poster="assets/media/graph-coloring-poster.jpg" aria-label="Video walkthrough of the graph-coloring sampler">
-          <source src="graph-coloring-demo.mp4" type="video/mp4">
-        </video>
-        <figcaption>Walkthrough of the sampler and its convergence analysis, made with Manim.</figcaption>
-      </figure>
-      <p><a href="https://doi.org/10.1002/rsa.3240070205">The paper it is based on</a></p>
-    </article>
-
-    <footer>Hassan Bouz, <a href="mailto:helbouz@ethz.ch">helbouz@ethz.ch</a></footer>
-  </main>
+    <footer>
+      <p>helbouz@ethz.ch</p>
+    </footer>
+  </div>
 </body>
 </html>

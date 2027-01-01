@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research · Hassan Bouz</title>
+  <meta name="description" content="Research by Hassan Bouz in quantum information, quantum computing and machine learning.">
+  <meta name="theme-color" content="#16262a">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css?v=2027-01-01.9">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="side">
+    <p class="side-name">Hassan Bouz <span>ETH Zurich</span></p>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="research.html" aria-current="page">Research</a></li>
+        <li><a href="publications.html">Papers</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="games.html">Games</a></li>
+        <li><a href="puzzles.html">Puzzles</a></li>
+      </ul>
+    </nav>
+    <ul class="elsewhere">
+      <li><a href="CV.pdf">CV</a></li>
+      <li><a href="mailto:helbouz@ethz.ch">Email</a></li>
+      <li><a href="https://scholar.google.com/citations?user=LHx0P_kAAAAJ">Scholar</a></li>
+      <li><a href="https://github.com/Habouz">GitHub</a></li>
+      <li><a href="https://linkedin.com/in/hassan-el-bouz-444895177/">LinkedIn</a></li>
+    </ul>
+  </div>
+
+  <div class="page">
+    <header class="banner">
+      <h1>Research</h1>
+      <p>Quantum information, quantum computing and machine learning</p>
+      <img src="assets/media/quantum-walk.webp" width="2400" height="640" alt="">
+    </header>
+
+    <main id="main" class="wide">
+      <article class="project" id="thesis">
+        <div>
+          <h2>Master’s Thesis (planned)</h2>
+          <p>At the interface of quantum information theory and quantum field theory. I am studying how relativistic transformations affect quantum information, starting from the Lorentz non-invariance of reduced spin entropy, and then applying it to quantum walks and discrete quantum processes.</p>
+        </div>
+        <div class="facts">
+          <ul>
+            <li>Institute for Theoretical Studies, ETH Zurich</li>
+            <li>Prospective supervisor: Dr.&nbsp;Barbara Šoda</li>
+            <li>Jan – Jul 2027</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="project" id="peaked-circuits">
+        <div>
+          <h2>Peaked Circuit Sampling</h2>
+          <p>Verifiable, hardware-aware benchmarks for quantum advantage. We design peaked-circuit families under realistic gate-set, connectivity and noise constraints, then stress-test them against classical spoofing attacks: light-cone methods, greedy peak search and PEPS tensor-network contraction.</p>
+        </div>
+        <div class="facts">
+          <ul>
+            <li>QuanTech Workshop, ETH Zurich, team of four</li>
+            <li>Supervisor: Dr.&nbsp;Yuxuan Zhang</li>
+            <li>Aug 2026 – Jan 2027</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="project" id="qcebm">
+        <div>
+          <h2>Quantum Circuit Energy Born Machines</h2>
+          <p>A training algorithm that associates an energy to a quantum circuit, so that minimizing the energy yields the trained circuit. The training loss has a closed analytic form, which reduces its cost from <i>O</i>(2<sup><i>n</i></sup>) to <i>O</i>(<i>n</i><sup><i>k</i>+1</sup>) for <i>k</i>-body Ising couplings.</p>
+          <p>I implemented the method as a Python library that runs on several simulator backends and on IBM Quantum hardware. It scales generative training to 100 qubits, a regime closed to state-vector methods, and samples legible handwritten digits at 6&nbsp;ms per sample.</p>
+        </div>
+        <div class="facts">
+          <figure>
+            <video controls muted playsinline preload="none" poster="assets/media/circuit-training-poster.jpg" aria-label="Animation of a parameterized quantum circuit being trained until its output distribution matches the target">
+              <source src="assets/media/circuit-training.mp4" type="video/mp4">
+            </video>
+            <figcaption>Rotation angles are optimized until the output distribution matches the target.</figcaption>
+          </figure>
+          <ul>
+            <li>CERN Quantum Technology Initiative</li>
+            <li>Supervisor: Dr.&nbsp;Michele Grossi</li>
+            <li>Feb – Aug 2026, graded 6.00 / 6.00</li>
+            <li><a href="publications.html">Paper in preparation</a></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="project" id="autoencoder">
+        <div>
+          <h2>Dynamic Structure Autoencoder</h2>
+          <p>A neural network that prunes and reshapes itself during training. A path-integral formulation of entropy, added to the loss, pushes the model toward a bottleneck structure. Implemented in PyTorch and NumPy, and tested on CIFAR-10 and MNIST.</p>
+        </div>
+        <div class="facts">
+          <ul>
+            <li>Capstone, American University of Beirut</li>
+            <li>Supervisor: Dr.&nbsp;Sara Najem</li>
+            <li>Jan – Jun 2025</li>
+            <li><a href="https://github.com/Habouz/Hypercoder">Code on GitHub</a></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="project" id="distributed">
+        <div>
+          <h2>Distributed Quantum Systems</h2>
+          <p>I proved sufficient conditions for deterministic two-qubit gate teleportation between separated processors, and evaluated gate cutting and circuit knitting for partitioning circuits across multiple quantum processors.</p>
+        </div>
+        <div class="facts">
+          <ul>
+            <li>Electrical and Computer Engineering, American University of Beirut</li>
+            <li>Nov 2024 – Jul 2025</li>
+          </ul>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      <p>helbouz@ethz.ch</p>
+    </footer>
+  </div>
+</body>
+</html>

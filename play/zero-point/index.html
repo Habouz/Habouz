@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Play Zero Point · Hassan Bouz</title>
+  <meta name="description" content="Zero Point, a game about quantum field theory by Hassan Bouz, in the browser.">
+  <meta name="theme-color" content="#0a1216">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face { font-family: "EB Garamond"; src: url("../../assets/fonts/eb-garamond.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
+    @view-transition { navigation: auto; }
+    * { box-sizing: border-box; margin: 0; }
+    html, body { height: 100%; }
+    body { display: flex; flex-direction: column; background: #0a1216; color: #d5dcdb; font: 1.125rem/1.55 "EB Garamond", Garamond, Georgia, serif; overflow: hidden; }
+    .bar { flex: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 2.5rem; padding: 0 1rem; background: #16262a; font-size: 1rem; }
+    a, button.plain { color: #d5dcdb; text-decoration: none; background: none; border: 0; padding: .35rem 0; font: inherit; cursor: pointer; }
+    a:hover, button.plain:hover { text-decoration: underline; text-underline-offset: .2em; }
+    :focus-visible { outline: 2px solid #9fc3c6; outline-offset: 3px; }
+    .stage { position: relative; flex: 1; min-height: 0; }
+    canvas { display: block; width: 100%; height: 100%; } canvas:focus-visible { outline: 0; }
+    .door { position: absolute; inset: 0; display: grid; place-items: center; overflow: auto; padding: 1.5rem; background: linear-gradient(rgb(10 18 22 / .72), rgb(10 18 22 / .72)), #0a1216 url("../../assets/games/zero-point.webp") center / cover; }
+    .card { position: relative; max-width: 31rem; text-align: center; }
+    h1 { font-size: 2.6rem; font-weight: 500; line-height: 1.15; margin-bottom: .6rem; }
+    .card p + p { margin-top: .7rem; }
+    .small { margin-top: .9rem; color: #b4c0c0; font-size: 1rem; }
+    .start { margin: 1.5rem 0 .2rem; padding: .6rem 1.7rem; border: 1px solid #9fc3c6; border-radius: 3px; background: rgb(22 38 42 / .85); color: #f3f4f2; font: inherit; font-size: 1.2rem; cursor: pointer; }
+    .start:hover { background: #2a5a63; }
+    progress { width: 15rem; max-width: 80%; height: 3px; margin: 2.2rem auto .2rem; display: block; appearance: none; border: 0; background: #2b3d41; }
+    progress::-webkit-progress-bar { background: #2b3d41; } progress::-webkit-progress-value { background: #9fc3c6; } progress::-moz-progress-bar { background: #9fc3c6; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <a href="../../games.html#zero-point">← Back to Games</a>
+    <button class="plain" id="full" type="button" hidden>Full screen</button>
+  </div>
+  <main class="stage" id="stage">
+    <canvas id="canvas" tabindex="-1" aria-label="Zero Point"></canvas>
+    <div class="door" id="door">
+      <div class="card">
+        <h1>Zero Point</h1>
+        <p>Float inside the quantum vacuum, and work out which Lagrangian is hidden in a sealed box.</p>
+        <button class="start" id="start" type="button" hidden>Load the game</button>
+        <progress id="progress" max="1" value="0" aria-label="Loading" hidden></progress>
+        <p class="small" id="note" role="status">Checking your browser…</p>
+      </div>
+    </div>
+  </main>
+  <script>
+    const at = id => document.getElementById(id), version = '1';
+    const say = text => { at('note').textContent = text; };
+    const stop = text => { at('start').hidden = at('progress').hidden = true; at('door').hidden = false; say(text); };
+
+    (async () => {
+      if (!matchMedia('(any-pointer: fine)').matches) return stop('The game needs a mouse and a keyboard, so please open this page on a computer.');
+      let chip = null; try { chip = await navigator.gpu?.requestAdapter(); } catch { }
+      if (!chip) return stop('The game simulates quantum fields on your graphics chip, and this browser does not allow that yet (it needs WebGPU). A recent Chrome, Edge or Safari on a computer will work.');
+      at('start').hidden = false; say('Nothing to install. Mouse and keyboard, best with sound.');
+    })();
+
+    at('start').onclick = () => {
+      at('start').hidden = true; at('progress').hidden = false; say('Loading');
+      const file = name => `Build/zero-point.${name}?v=${version}`, script = document.createElement('script');
+      script.src = file('loader.js'); script.onerror = () => stop('The game could not be downloaded. Please reload the page to try again.');
+      script.onload = () => createUnityInstance(at('canvas'), {
+        dataUrl: file('data.unityweb'), frameworkUrl: file('framework.js.unityweb'), codeUrl: file('wasm.unityweb'),
+        companyName: 'Zero Point', productName: 'Zero Point', productVersion: version, fullscreenElementID: 'stage', autoSyncPersistentDataPath: true,
+        showBanner: (text, kind) => { if (kind === 'error') { console.error(text); stop('The game could not start in this browser. A recent Chrome, Edge or Safari on a computer should work.'); } }
+      }, part => { at('progress').value = part; }).then(game => {
+        window.zeroPoint = game; at('door').hidden = true; at('canvas').focus();
+        at('full').hidden = false; at('full').onclick = () => { at('stage').requestFullscreen?.(); at('canvas').focus(); };
+      }).catch(error => { console.error(error); stop('The game could not start in this browser. A recent Chrome, Edge or Safari on a computer should work.'); });
+      document.body.append(script);
+    };
+  </script>
+</body>
+</html>
