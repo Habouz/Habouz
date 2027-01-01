@@ -11,7 +11,14 @@
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/site.css?v=2027-01-01.9">
+  <link rel="stylesheet" href="assets/site.css?v=2027-01-01.24">
+  <script>
+    (tide => { tide(); setInterval(tide, 1000); })(() => {
+      document.documentElement.style.setProperty('--tide', -(Date.now() / 1000 % 120) + 's');
+      const side = document.querySelector('.side');
+      if (side) document.querySelector('meta[name=theme-color]').content = getComputedStyle(side).backgroundColor;
+    });
+  </script>
 </head>
 <body class="home">
   <a class="skip" href="#main">Skip to content</a>
@@ -24,6 +31,9 @@
         <li><a href="research.html">Research</a></li>
         <li><a href="publications.html">Papers</a></li>
         <li><a href="projects.html">Projects</a></li>
+      </ul>
+      <ul>
+        <li><a href="side-projects.html">Side projects</a></li>
         <li><a href="games.html">Games</a></li>
         <li><a href="puzzles.html">Puzzles</a></li>
       </ul>
@@ -45,9 +55,29 @@
     </header>
 
     <main id="main">
+      <div class="intro">
       <p>I am an M.Sc. student in Quantum Engineering at ETH Zurich, working on quantum information and fundamental physics, from quantum algorithms to information in field theory and gravity. I also have experience in machine learning and quantum machine learning. Most recently, I was a research intern at CERN, training quantum circuits.</p>
       <p>My interests include relativistic quantum information and black-hole information, the classical simulability of quantum circuits, quantum channels, and quantum error correction. Outside of research, I sometimes make games, and I enjoy a good puzzle.</p>
+      </div>
 
+      <div class="half">
+      <section>
+      <h2>Education</h2>
+      <ul class="rows">
+        <li>
+          <h3>M.Sc. Quantum Engineering, ETH Zurich</h3>
+          <span class="date">2025 – 2027 (expected)</span>
+          <p>Weighted average 5.84 / 6.00.</p>
+        </li>
+        <li>
+          <h3>B.S. Physics and B.S. Mathematics, American University of Beirut</h3>
+          <span class="date">2022 – 2025</span>
+          <p>GPA 4.22 / 4.30, High Distinction. Ranked first in Mathematics and in Physics. Muhanna Foundation Award in Mathematics, Teddy Christidis Award in Physics, Dr.&nbsp;Mohammad Chatah Excellence Award.</p>
+        </li>
+      </ul>
+      </section>
+
+      <section>
       <h2>Latest research</h2>
       <ul class="rows">
         <li>
@@ -67,23 +97,12 @@
         </li>
       </ul>
       <p class="more"><a href="research.html">All research</a></p>
+      </section>
+      </div>
 
-      <h2>Education</h2>
-      <ul class="rows">
-        <li>
-          <h3>M.Sc. Quantum Engineering, ETH Zurich</h3>
-          <span class="date">2025 – 2027 (expected)</span>
-          <p>Weighted average 5.84 / 6.00.</p>
-        </li>
-        <li>
-          <h3>B.S. Physics and B.S. Mathematics, American University of Beirut</h3>
-          <span class="date">2022 – 2025</span>
-          <p>GPA 4.22 / 4.30, High Distinction. Ranked first in Mathematics and in Physics. Muhanna Foundation Award in Mathematics, Teddy Christidis Award in Physics, Dr.&nbsp;Mohammad Chatah Excellence Award.</p>
-        </li>
-      </ul>
-
+      <section>
       <h2>Teaching</h2>
-      <ul class="rows">
+      <ul class="rows half">
         <li>
           <h3>Teaching assistant, Machine Learning and AI, ETH Zurich</h3>
           <span class="date">Since Sep 2026</span>
@@ -95,25 +114,23 @@
           <p>Appointed by the Chair of the Mathematics Department.</p>
         </li>
       </ul>
+      </section>
 
+      <section>
       <h2>Outside research</h2>
-      <div class="pair">
+      <div class="pair half">
         <a href="games.html">
-          <img src="assets/games/zero-point.webp" width="1400" height="788" loading="lazy" alt="A glass cube filled with trembling blue and violet quantum fields">
+          <img src="assets/games/zero-point-sphere.webp" width="1600" height="900" loading="lazy" alt="A pale wave spreads inside a wire sphere of bright clicks, in a glass cube">
           <h3>Zero Point</h3>
           <p>A game about quantum fields that I made. You can play it here, in the browser.</p>
         </a>
-        <a href="puzzles.html#rope">
-          <svg viewBox="0 0 320 180" role="img" aria-label="Two rockets joined by a thread">
-            <rect width="320" height="180" fill="#16262a"/>
-            <path d="M112 90H206" stroke="#d5dcdb" stroke-width="1.2"/>
-            <g fill="none" stroke="#d5dcdb" stroke-width="1.8" stroke-linejoin="round"><path d="M58 78h36q12 3 18 12q-6 9-18 12H58l-8 9V69z"/><path d="M214 78h36q12 3 18 12q-6 9-18 12h-36l-8 9V69z"/></g>
-            <path d="M42 82H28M42 90H18M42 98H28M198 82h-10M198 98h-10" stroke="#93a1a1" stroke-width="1.2"/>
-          </svg>
-          <h3>A thread between two ships</h3>
-          <p>Two ships, one thread, the same acceleration. Does it break?</p>
+        <a href="puzzles.html#twins">
+          <svg viewBox="0 15 480 270" role="img" aria-label="A cylinder with two paths: one straight up, one winding around it once"><rect y="15" width="480" height="270" fill="#16262a"/><path d="M336 248L335.7 246.4L334.8 244.9L333.3 243.3L331.3 241.8L328.7 240.3L325.5 238.9L321.9 237.6L317.7 236.2L313 235L307.9 233.9L302.3 232.8L296.4 231.8L290.2 230.9L283.6 230.2L276.7 229.5L269.7 229L262.4 228.6L255 228.2L247.5 228.1L240 228L232.5 228.1L225 228.2L217.6 228.6L210.3 229L203.3 229.5L196.4 230.2L189.8 230.9L183.6 231.8L177.7 232.8L172.1 233.9L167 235L162.3 236.2L158.1 237.6L154.5 238.9L151.3 240.3L148.7 241.8L146.7 243.3L145.2 244.9L144.3 246.4L144 248" fill="none" stroke="#7f9395" stroke-width="1.1" stroke-dasharray="4 5"/><path d="M144 248L144.3 249.6L145.2 251.1L146.7 252.7L148.7 254.2L151.3 255.7L154.5 257.1L158.1 258.4L162.3 259.8L167 261L172.1 262.1L177.7 263.2L183.6 264.2L189.8 265.1L196.4 265.8L203.3 266.5L210.3 267L217.6 267.4L225 267.8L232.5 267.9L240 268L247.5 267.9L255 267.8L262.4 267.4L269.7 267L276.7 266.5L283.6 265.8L290.2 265.1L296.4 264.2L302.3 263.2L307.9 262.1L313 261L317.7 259.8L321.9 258.4L325.5 257.1L328.7 255.7L331.3 254.2L333.3 252.7L334.8 251.1L335.7 249.6L336 248" fill="none" stroke="#7f9395" stroke-width="1.3"/><path d="M240 32L225 32.2L210.3 33L196.4 34.2L183.6 35.8L172.1 37.9L162.3 40.2L154.5 42.9L148.7 45.8L145.2 48.9L144 52L145.2 55.1L148.7 58.2L154.5 61.1L162.3 63.8L172.1 66.1L183.6 68.2L196.4 69.8L210.3 71L225 71.8L240 72L255 71.8L269.7 71L283.6 69.8L296.4 68.2L307.9 66.1L317.7 63.8L325.5 61.1L331.3 58.2L334.8 55.1L336 52L334.8 48.9L331.3 45.8L325.5 42.9L317.7 40.2L307.9 37.9L296.4 35.8L283.6 34.2L269.7 33L255 32.2L240 32Z" fill="none" stroke="#7f9395" stroke-width="1.3"/><path d="M144 248V52M336 248V52" fill="none" stroke="#7f9395" stroke-width="1.3"/><path d="M189.8 265.1L193.1 264.2L196.4 263.4L199.8 262.5L203.2 261.6L206.8 260.6L210.3 259.7L213.9 258.7L217.6 257.6L221.3 256.6L225 255.5L228.7 254.4L232.4 253.2L236.2 252.1L240 250.8L243.7 249.6L247.5 248.3L251.3 247L255 245.7L258.7 244.3L262.4 242.9L266 241.5L269.6 240.1L273.2 238.6L276.7 237.1L280.2 235.5L283.6 234L286.9 232.4L290.1 230.8L293.3 229.1L296.4 227.4L299.4 225.7L302.3 224L305.1 222.3L307.9 220.5L310.5 218.7L313 216.9L315.4 215.1L317.7 213.2L319.8 211.3L321.8 209.5L323.7 207.6L325.5 205.6L327.2 203.7L328.7 201.8L330.1 199.8L331.3 197.8L332.4 195.9L333.3 193.9L334.2 191.9L334.8 189.9L335.3 187.9L335.7 185.9L335.9 183.9L336 181.9" fill="none" stroke="#e6b67e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M336 181.9L335.9 179.8L335.7 177.8L335.3 175.8L334.8 173.8L334.2 171.8L333.4 169.8L332.4 167.9L331.3 165.9L330.1 163.9L328.7 162L327.2 160L325.5 158.1L323.8 156.2L321.9 154.3L319.8 152.4L317.7 150.5L315.4 148.6L313 146.8L310.5 145L307.9 143.2L305.2 141.4L302.4 139.7L299.4 138L296.4 136.3L293.4 134.6L290.2 132.9L286.9 131.3L283.6 129.7L280.2 128.2L276.8 126.6L273.2 125.1L269.7 123.6L266.1 122.2L262.4 120.8L258.7 119.4L255 118L251.3 116.7L247.6 115.4L243.8 114.1L240 112.9L236.3 111.6L232.5 110.5L228.7 109.3L225 108.2L221.3 107.1L217.6 106.1L214 105L210.4 104L206.8 103.1L203.3 102.1L199.8 101.2L196.4 100.3L193.1 99.5L189.9 98.6L186.7 97.8L183.6 97.1L180.6 96.3L177.7 95.6L174.9 94.9L172.1 94.2L169.5 93.5L167 92.9L164.6 92.3L162.3 91.7L160.2 91.1L158.2 90.5L156.3 90L154.5 89.5L152.8 88.9L151.3 88.4L149.9 87.9L148.7 87.5L147.6 87L146.7 86.5L145.8 86.1L145.2 85.6L144.7 85.2L144.3 84.7L144.1 84.3L144 83.8" fill="none" stroke="#e6b67e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5" opacity=".75"/><path d="M144 83.8L144.1 83.4L144.3 83L144.7 82.5L145.2 82.1L145.8 81.6L146.6 81.2L147.6 80.7L148.7 80.2L149.9 79.7L151.3 79.2L152.8 78.7L154.5 78.2L156.2 77.7L158.1 77.1L160.2 76.6L162.3 76L164.6 75.4L167 74.8L169.5 74.1L172.1 73.5L174.8 72.8L177.6 72.1L180.6 71.4L183.6 70.6L186.6 69.9L189.8 69.1" fill="none" stroke="#e6b67e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M189.8 265.1L189.8 69.1" fill="none" stroke="#8fd6c6" stroke-width="2.6"/><circle cx="189.8" cy="265.1" r="5.5" fill="#d5dcdb"/><circle cx="189.8" cy="69.1" r="5.5" fill="#d5dcdb"/></svg>
+          <h3>Twins in a small universe</h3>
+          <p>One flies straight ahead and comes home from behind. Who is younger?</p>
         </a>
       </div>
+      </section>
     </main>
 
     <footer>

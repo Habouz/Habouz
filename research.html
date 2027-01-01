@@ -8,7 +8,14 @@
   <meta name="theme-color" content="#16262a">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/site.css?v=2027-01-01.9">
+  <link rel="stylesheet" href="assets/site.css?v=2027-01-01.24">
+  <script>
+    (tide => { tide(); setInterval(tide, 1000); })(() => {
+      document.documentElement.style.setProperty('--tide', -(Date.now() / 1000 % 120) + 's');
+      const side = document.querySelector('.side');
+      if (side) document.querySelector('meta[name=theme-color]').content = getComputedStyle(side).backgroundColor;
+    });
+  </script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -21,6 +28,9 @@
         <li><a href="research.html" aria-current="page">Research</a></li>
         <li><a href="publications.html">Papers</a></li>
         <li><a href="projects.html">Projects</a></li>
+      </ul>
+      <ul>
+        <li><a href="side-projects.html">Side projects</a></li>
         <li><a href="games.html">Games</a></li>
         <li><a href="puzzles.html">Puzzles</a></li>
       </ul>
@@ -41,7 +51,7 @@
       <img src="assets/media/quantum-walk.webp" width="2400" height="640" alt="">
     </header>
 
-    <main id="main" class="wide">
+    <main id="main">
       <article class="project" id="thesis">
         <div>
           <h2>Master’s Thesis (planned)</h2>

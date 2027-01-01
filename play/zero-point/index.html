@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Play Zero Point · Hassan Bouz</title>
   <meta name="description" content="Zero Point, a game about quantum field theory by Hassan Bouz, in the browser.">
-  <meta name="theme-color" content="#0a1216">
+  <meta name="theme-color" content="#0f1b1f">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../assets/fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
   <style>
@@ -13,22 +13,23 @@
     @view-transition { navigation: auto; }
     * { box-sizing: border-box; margin: 0; }
     html, body { height: 100%; }
-    body { display: flex; flex-direction: column; background: #0a1216; color: #d5dcdb; font: 1.125rem/1.55 "EB Garamond", Garamond, Georgia, serif; overflow: hidden; }
+    body { display: flex; flex-direction: column; background: #0f1b1f; color: #d5dcdb; font: 1.125rem/1.55 "EB Garamond", Garamond, Georgia, serif; overflow: hidden; }
     .bar { flex: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 2.5rem; padding: 0 1rem; background: #16262a; font-size: 1rem; }
     a, button.plain { color: #d5dcdb; text-decoration: none; background: none; border: 0; padding: .35rem 0; font: inherit; cursor: pointer; }
     a:hover, button.plain:hover { text-decoration: underline; text-underline-offset: .2em; }
     :focus-visible { outline: 2px solid #9fc3c6; outline-offset: 3px; }
     .stage { position: relative; flex: 1; min-height: 0; }
     canvas { display: block; width: 100%; height: 100%; } canvas:focus-visible { outline: 0; }
-    .door { position: absolute; inset: 0; display: grid; place-items: center; overflow: auto; padding: 1.5rem; background: linear-gradient(rgb(10 18 22 / .72), rgb(10 18 22 / .72)), #0a1216 url("../../assets/games/zero-point.webp") center / cover; }
-    .card { position: relative; max-width: 31rem; text-align: center; }
+    .door { position: absolute; inset: 0; display: grid; align-items: center; overflow: auto; padding: 1.5rem 1.5rem 1.5rem max(1.5rem, 8vw); background: linear-gradient(90deg, #0f1b1f 22%, rgb(15 27 31 / 0) 62%), #0f1b1f url("../../assets/games/zero-point-sphere.webp") 20vw center / max(100vw, 178vh) auto no-repeat; }
+    .card { position: relative; max-width: 27rem; }
     h1 { font-size: 2.6rem; font-weight: 500; line-height: 1.15; margin-bottom: .6rem; }
     .card p + p { margin-top: .7rem; }
     .small { margin-top: .9rem; color: #b4c0c0; font-size: 1rem; }
     .start { margin: 1.5rem 0 .2rem; padding: .6rem 1.7rem; border: 1px solid #9fc3c6; border-radius: 3px; background: rgb(22 38 42 / .85); color: #f3f4f2; font: inherit; font-size: 1.2rem; cursor: pointer; }
     .start:hover { background: #2a5a63; }
-    progress { width: 15rem; max-width: 80%; height: 3px; margin: 2.2rem auto .2rem; display: block; appearance: none; border: 0; background: #2b3d41; }
+    progress { width: 15rem; max-width: 80%; height: 3px; margin: 2.2rem 0 .2rem; display: block; appearance: none; border: 0; background: #2b3d41; }
     progress::-webkit-progress-bar { background: #2b3d41; } progress::-webkit-progress-value { background: #9fc3c6; } progress::-moz-progress-bar { background: #9fc3c6; }
+    @media (max-width: 60rem) { .door { padding: 1.5rem; justify-items: center; text-align: center; background: linear-gradient(rgb(15 27 31 / .8), rgb(15 27 31 / .8)), #0f1b1f url("../../assets/games/zero-point-sphere.webp") center / cover; } progress { margin-inline: auto; } }
     [hidden] { display: none !important; }
   </style>
 </head>

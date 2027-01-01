@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Side projects · Hassan Bouz</title>
+  <meta name="description" content="Personal projects by Hassan Bouz.">
+  <meta name="theme-color" content="#16262a">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css?v=2027-01-01.24">
+  <script>
+    (tide => { tide(); setInterval(tide, 1000); })(() => {
+      document.documentElement.style.setProperty('--tide', -(Date.now() / 1000 % 120) + 's');
+      const side = document.querySelector('.side');
+      if (side) document.querySelector('meta[name=theme-color]').content = getComputedStyle(side).backgroundColor;
+    });
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="side">
+    <p class="side-name">Hassan Bouz <span>ETH Zurich</span></p>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="publications.html">Papers</a></li>
+        <li><a href="projects.html">Projects</a></li>
+      </ul>
+      <ul>
+        <li><a href="side-projects.html" aria-current="page">Side projects</a></li>
+        <li><a href="games.html">Games</a></li>
+        <li><a href="puzzles.html">Puzzles</a></li>
+      </ul>
+    </nav>
+    <ul class="elsewhere">
+      <li><a href="CV.pdf">CV</a></li>
+      <li><a href="mailto:helbouz@ethz.ch">Email</a></li>
+      <li><a href="https://scholar.google.com/citations?user=LHx0P_kAAAAJ">Scholar</a></li>
+      <li><a href="https://github.com/Habouz">GitHub</a></li>
+      <li><a href="https://linkedin.com/in/hassan-el-bouz-444895177/">LinkedIn</a></li>
+    </ul>
+  </div>
+
+  <div class="page">
+    <header class="banner">
+      <h1>Side projects</h1>
+      <p>Things built for the fun of it</p>
+      <img src="assets/media/quantum-walk.webp" width="2400" height="640" alt="">
+    </header>
+
+    <main id="main">
+      <p class="intro">Nothing here yet. Until then, there is <a href="games.html">a game to play</a>, and there are <a href="puzzles.html">a few puzzles</a>.</p>
+    </main>
+
+    <footer>
+      <p>helbouz@ethz.ch</p>
+    </footer>
+  </div>
+</body>
+</html>
