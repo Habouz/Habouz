@@ -1,11 +1,12 @@
 /* A metric tensor as a drawing, after Metric.py (Hassan Bouz, started in 2024).
-   r runs to the right and t upwards. Gray: an ordinary grid. Blue: the same dr or dt away from each gray line.
-   Gold: the same distance away, or the same time on a clock at rest. As in the script, g is diagonal,
-   each entry is a function of both coordinates, and the lines grow to the right from r = 0. */
+   r runs to the right and t upwards. Blue: two reference lines through the middle, one for r and one for t.
+   Gray: 0.5, 1, 1.5 … away from the blue line in r or t. Gold: 0.5, 1, 1.5 … away from it in real distance,
+   or in time on a clock at rest. As in the script, g is diagonal, each entry is a function of both coordinates,
+   and the lines grow to the right from r = 0. */
 (() => {
   const $ = id => document.getElementById(id), canvas = $('metric'), ctx = canvas.getContext('2d');
   const boxes = [$('g-rr'), $('g-tt')], note = $('metric-note'), formula = $('metric-tex'), parse = window.readFormula, buttons = [...document.querySelectorAll('[data-rr]')];
-  const UNIT = 120, GAP = 60, STEP = 20, TALL = 600;     // in a picture 600 high, like the window of the script
+  const UNIT = 120, GAP = 60, TALL = 600, MOST = 24;     // in a picture 600 high, like the window of the script
   const HINT = note.innerHTML, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let g, W = 0, H = 0, k = 1, reach = 0, running = false, picture = null, timer;
 
@@ -17,19 +18,44 @@
 
   const grr = (r, t) => g[0](r / UNIT, t / UNIT), gtt = (r, t) => g[1](r / UNIT, t / UNIT);
   const fine = (r, t) => { const a = Math.abs(grr(r, t)), b = Math.abs(gtt(r, t)); return a > 0 && a < Infinity && b > 0 && b < Infinity; };
-  function walk(a, entry) {                   // leave the gray line at a and add up real distance until it reaches STEP
-    for (let d = 0, n = 0, h = 1e-4; n < 9000; n++, h = Math.min(.2, h * 1.25)) { const more = h * Math.sqrt(Math.abs(entry(a + h / 2))); if (!(more < Infinity)) return NaN; if (d + more >= STEP) return a + h * (STEP - d) / more; d += more; a += h; }
-    return NaN;
+  function length(f, a, b, depth) {           // real length from a to b, in smaller and smaller pieces where the metric changes quickly
+    const h = b - a, once = f(a + h / 2) * h, twice = (f(a + h / 4) + f(a + 3 * h / 4)) * h / 2;
+    if (Math.abs(once - twice) < 1e-4) return twice;
+    if (depth > 30) return twice < .05 ? twice : Infinity;              // infinitely far: no line can get past this point
+    return length(f, a, a + h / 2, depth + 1) + length(f, a + h / 2, b, depth + 1);
   }
-  const walkR = (r, t) => walk(r, a => grr(a, t));
-  const walkT = (r, t) => g[1].timed ? walk(t, a => gtt(r, a)) : t + STEP / Math.sqrt(Math.abs(gtt(r, t)));
+  // Start at the blue line and go one way, up to end. Where are 0.5, 1, 1.5 … of real distance reached?
+  function marks(entry, from, end, step) {
+    const f = x => Math.sqrt(Math.abs(entry(x))), found = [], way = Math.sign(end - from);
+    for (let n = 0, d = 0; n < Math.abs(end - from) / step && found.length < MOST; n++) {
+      const a = from + way * n * step, more = length(f, Math.min(a, a + way * step), Math.max(a, a + way * step), 0);
+      if (!(more < Infinity)) break;
+      while (d + more >= (found.length + 1) * GAP && found.length < MOST) found.push(a + way * step * ((found.length + 1) * GAP - d) / more);
+      d += more;
+    }
+    return found;
+  }
 
   function build() {                          // work out all lines once, then only show them
     const wide = W / k, timed = g[0].timed || g[1].timed, P = { gray: new Path2D(), blue: new Path2D(), gold: new Path2D(), horizons: [], some: false };
     const line = (path, points) => { let pen = false; for (const [r, t] of points) { if (!Number.isFinite(r) || !Number.isFinite(t)) { pen = false; continue; } pen ? path.lineTo(r * k, H - t * k) : path.moveTo(r * k, H - t * k); pen = true; } };
-    const NO = [NaN, NaN], both = (from, to, step, at, ok, far, near) => { const a = [], b = [], c = []; for (let s = from; s <= to; s += step) { const [r, t] = at(s), y = ok(r, t); if (y) P.some = true; a.push(y ? [r, t] : NO); b.push(y ? near(r, t) : NO); c.push(y ? far(r, t) : NO); } line(P.gray, a); line(P.blue, b); line(P.gold, c); };
-    for (let c = 0; c < wide; c += GAP) both(0, TALL, timed ? 2 : TALL, s => [c, s], (r, t) => fine(r + .1, t), (r, t) => [walkR(r, t), t], (r, t) => [r + STEP, t]);
-    for (let c = -4 * GAP; c < TALL; c += GAP) both(.25, wide + 4, g[1].timed ? 2 : .5, s => [s, c], fine, (r, t) => [r, walkT(r, t)], (r, t) => [r, t + STEP]);
+    const middle = P.middle = { r: Math.round(wide / 2 / GAP) * GAP, t: TALL / 2 }, lines = n => Array.from({ length: n }, () => []);
+    for (let s = .25; s < wide && !P.some; s += 3) P.some = fine(s, middle.t + 1) || fine(s, 1);
+    if (!P.some) return P;
+    line(P.blue, [[middle.r, 0], [middle.r, TALL]]); line(P.blue, [[0, middle.t], [wide + 4, middle.t]]);
+    for (let n = 1; n * GAP < wide; n++) for (const r of [middle.r - n * GAP, middle.r + n * GAP]) if (r >= 0 && r < wide) line(P.gray, [[r, 0], [r, TALL]]);
+    for (let n = 1; n * GAP < TALL / 2; n++) for (const t of [middle.t - n * GAP, middle.t + n * GAP]) line(P.gray, [[0, t], [wide + 4, t]]);
+    for (const way of [-1, 1]) {
+      const across = lines(MOST), up = lines(MOST);
+      // golden lines beside the vertical blue one: real distance along r
+      for (let t = 0; t <= TALL; t += g[0].timed ? 6 : TALL) { const at = marks(r => grr(r, t), middle.r, way < 0 ? 0 : wide + 4, g[0].timed ? 2 : .5); across.forEach((l, n) => l.push([at[n] ?? NaN, t])); }
+      // golden lines above and below the horizontal blue one: time on a clock that stays at r
+      for (let r = .25; r < wide + 4; r += g[1].timed ? 3 : .5) {
+        const at = g[1].timed ? marks(t => gtt(r, t), middle.t, way < 0 ? 0 : TALL, 2) : null, one = at ? 0 : GAP / Math.sqrt(Math.abs(gtt(r, 1)));
+        up.forEach((l, n) => { const t = at ? at[n] ?? NaN : middle.t + way * (n + 1) * one; l.push([r, Math.abs(t - middle.t) < 3 * TALL ? t : NaN]); });
+      }
+      across.forEach(l => line(P.gold, l)); up.forEach(l => line(P.gold, l));
+    }
     if (!timed) for (let r = .25; r < wide; r += .5) if (grr(r, 1) * grr(r + .5, 1) < 0 && gtt(r, 1) * gtt(r + .5, 1) < 0) P.horizons.push(r + .25);   // both entries change sign
     return P;
   }
@@ -42,7 +68,7 @@
     const P = picture, stroke = (path, color, width) => { ctx.strokeStyle = color; ctx.lineWidth = width; ctx.stroke(path); };
     ctx.clearRect(0, 0, W, H); ctx.lineJoin = 'round';
     ctx.save(); ctx.beginPath(); ctx.rect(0, 0, reach * k, H); ctx.clip();
-    stroke(P.gray, 'rgba(165,166,155,.55)', 1); stroke(P.blue, sky, 1.3); stroke(P.gold, gold, 1.5);
+    stroke(P.gray, 'rgba(165,166,155,.6)', 1.1); stroke(P.gold, gold, 1.5); stroke(P.blue, sky, 2.6);
     ctx.restore();
     const size = Math.max(16, Math.min(21, H / 26)); ctx.font = `italic ${size}px "EB Garamond", Georgia, serif`; ctx.textBaseline = 'middle';
     for (const r of P.horizons) if (r < reach) {
@@ -76,5 +102,5 @@
   addEventListener('resize', size); size(); document.fonts?.load('italic 20px KaTeX_Math').then(draw, draw);
   const seen = new IntersectionObserver(([e]) => { if (e.isIntersecting) { seen.disconnect(); read(true); } }, { threshold: .3 });
   seen.observe(canvas);
-  window.metric = { parse, walkR, walkT, build, get state() { return { reach, running, note: note.textContent, pressed: buttons.filter(b => b.getAttribute('aria-pressed') === 'true').map(b => b.textContent).join() }; } };
+  window.metric = { parse, marks, length, build, get state() { return { reach, running, note: note.textContent, pressed: buttons.filter(b => b.getAttribute('aria-pressed') === 'true').map(b => b.textContent).join() }; } };
 })();

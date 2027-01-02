@@ -396,6 +396,9 @@
 
   function useLocal(msg){
     var KEY = 'notes:' + location.pathname.split('/').pop();
+    // This course used to be on lecture-notes.html: keep the notes that were written there.
+    try{ var before = localStorage.getItem('notes:lecture-notes.html');
+      if(before && KEY === 'notes:functional-analysis-1.html' && !localStorage.getItem(KEY)) localStorage.setItem(KEY, before); }catch(e){}
     try{ notes = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; }catch(e){ notes = {}; }
     store = { kind: 'local', save: function(n, v){
       return new Promise(function(res, rej){
@@ -488,7 +491,7 @@
   }
   (function(){ var h = (location.hash || '').slice(1);
     if(h === 'toolbox' || h.indexOf('tb-') === 0) setTab('toolbox');
-    else if(h === 'exercises' || /^(e\d+-\d+|sheet-\d+)$/.test(h)) setTab('exercises'); })();
+    else if(h === 'exercises' || /^(e\d+-\d+|part-\d+)$/.test(h)) setTab('exercises'); })();
   math(document.querySelector('.course-side'));
   draw();
   initialHash();

@@ -13,8 +13,8 @@
   <script>  // Fetch the font early. Only online: for a page opened as a file, Safari would then not load it at all.
     if (location.protocol !== 'file:') document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as: 'font', type: 'font/woff2', crossOrigin: '', href: 'assets/fonts/eb-garamond.woff2' }));
   </script>
-  <link rel="stylesheet" href="assets/colors.css?v=2027-01-01.75">
-  <link rel="stylesheet" href="assets/site.css?v=2027-01-01.75">
+  <link rel="stylesheet" href="assets/colors.css?v=2027-01-02.5">
+  <link rel="stylesheet" href="assets/site.css?v=2027-01-02.5">
   <script>
     (tide => { tide(); setInterval(tide, 1000); })(() => {
       document.documentElement.style.setProperty('--tide', -(Date.now() / 1000 % 120) + 's');
@@ -86,7 +86,7 @@
       <h2>Latest research</h2>
       <ul class="rows">
         <li>
-          <h3>Master’s thesis (planned), ETH Zurich</h3>
+          <h3>Master’s thesis, ETH Zurich</h3>
           <span class="date">Jan – Jul 2027</span>
           <p>How relativistic transformations affect quantum information.</p>
         </li>
@@ -111,7 +111,7 @@
         <li>
           <h3>Teaching assistant, Machine Learning and AI, ETH Zurich</h3>
           <span class="date">Since Sep 2026</span>
-          <p>Projects that teach MAS students to integrate AI agents into their business workflows.</p>
+          <p>Projects that teach <a href="https://mas-aid.ethz.ch/">MAS students</a> to integrate AI agents into their business workflows, in <a href="https://inf.ethz.ch/continuing-education/cas-datamachinelearning.html">AI in Industry</a> and <a href="https://inf.ethz.ch/continuing-education/CAS-AIS.html">Building ML/AI Applications</a>.</p>
         </li>
         <li>
           <h3>Mathematics tutor, American University of Beirut</h3>
@@ -139,7 +139,6 @@
     </main>
 
     <footer>
-      <p>The mountains in the banner are simulated quantum walks, trapped by disorder. Their height is the probability of finding the walker there, on a logarithmic scale.</p>
       <p>helbouz@ethz.ch</p>
     </footer>
   </div>

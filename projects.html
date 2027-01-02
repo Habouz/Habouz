@@ -10,8 +10,8 @@
   <script>  // Fetch the font early. Only online: for a page opened as a file, Safari would then not load it at all.
     if (location.protocol !== 'file:') document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as: 'font', type: 'font/woff2', crossOrigin: '', href: 'assets/fonts/eb-garamond.woff2' }));
   </script>
-  <link rel="stylesheet" href="assets/colors.css?v=2027-01-01.75">
-  <link rel="stylesheet" href="assets/site.css?v=2027-01-01.75">
+  <link rel="stylesheet" href="assets/colors.css?v=2027-01-02.5">
+  <link rel="stylesheet" href="assets/site.css?v=2027-01-02.5">
   <script>
     (tide => { tide(); setInterval(tide, 1000); })(() => {
       document.documentElement.style.setProperty('--tide', -(Date.now() / 1000 % 120) + 's');

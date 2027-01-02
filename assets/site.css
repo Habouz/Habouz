@@ -201,6 +201,13 @@ figcaption { font-style: italic; }
 .puzzle:has(.answer[open]) .before { opacity: 0; visibility: hidden; }
 .puzzle:has(.answer[open]) .after { opacity: 1; visibility: visible; }
 
+/* Lecture notes: the list of courses, and the way back to it. The whole entry can be clicked. */
+.courses h2 { flex-basis: 100%; position: static; margin: calc(7px - .3545em) 0 calc(.3545em - 7px); } /* not positioned, so that the link can cover the entry */
+.courses h2 a::after { content: ""; position: absolute; inset: 0; }
+.courses p { max-width: 42rem; }
+.courses .chapters { font-style: italic; }
+.back { text-align: center; margin: 0 0 calc(2 * var(--row)); }
+
 /* Conventions: subtabs, and the text written at the top of conventions.html */
 #subtabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 2.2rem; margin-bottom: calc(2 * var(--row)); font-size: 1.1rem; }
 #subtabs a { color: var(--muted); text-decoration: none; }
